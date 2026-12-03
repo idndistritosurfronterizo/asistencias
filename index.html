@@ -274,6 +274,8 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
 
 <div id="toast" class="hidden" role="status"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 var DATA0 = [{"iglesia": "Cristo La Roca", "pastor": "Abel Barrios Ruiz", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Jubilado", "pastor": "Abimael López Torres", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Santa Clara", "pastor": "Adaia V. Argueta Guillen", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Huanacastle", "pastor": "Agustín Quiroga Ávila", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "5ª De Tapachula", "pastor": "Alexander López Torres", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Nancillal", "pastor": "Amauri Guzmán Nolasco", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Camino Al Cielo", "pastor": "Ana Jocabed Vázquez Valles", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Asociado", "pastor": "Ana Lidia Alegria Hernandez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "6ª De Tapachula", "pastor": "Ana Vazquez Cruz", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Andrea Margarita López Miguel", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "El Campito", "pastor": "Antonio Ramirez López", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "9ª De Tapachula", "pastor": "Bartolo Escobar Rizo", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Betania", "pastor": "Belizario López Blas", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Playa Grande", "pastor": "Belsay López López", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "1ª De Álvaro Obregón", "pastor": "Belsaín Guzman Nolasco", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Huehuetán Estación", "pastor": "Bernardo Eliezer González González", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Islamapita", "pastor": "Bersabet Jiménez Pérez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "3ª De Huixtla", "pastor": "Berzain Rojas López", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Getsemani", "pastor": "Carlos Oceguera González", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Tuzantán Pueblo", "pastor": "Cielo Vázquez Herrera", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Shalom", "pastor": "Cindy Lizbeth López Miguel", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Claudia Inés Román López", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Claudio Santiago Desales", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "20 De Noviembre", "pastor": "César Ozuna López", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "2ª De Tapachula", "pastor": "David Zavala Espinosa", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Deyner Gutiérrez Ponce", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Asociado", "pastor": "Ecdar Parrazalez Gómez", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Raymundo Enrique", "pastor": "Eder De Paz Osorio", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Cacahoatán", "pastor": "Edgar Daniel Santiago Enríquez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Edras Josué Mendoza Reyes", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Eliseo González García", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "2ª De Ciudad Hidalgo", "pastor": "Elmer Celaya Escobar", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Colonia Hidalgo", "pastor": "Ever Macias Mejia", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Jubilado", "pastor": "Everardo Zarate García", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Emmanuel", "pastor": "Fabricio Vázquez Arias", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Jubilado", "pastor": "Francisco Javier Vazquez Villalobos", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "El Capulín", "pastor": "Fredy De León Juárez", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Colonia Obrera", "pastor": "Félix Améztica Madrid", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "El Arenal", "pastor": "Guillermo Saldaña Moreno", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Asociado", "pastor": "Hermelindo Gómez Reyes", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Llano La Lima", "pastor": "Inmer Flores Macías", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Iris Flores Macias", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "3ª De Ciudad Hidalgo", "pastor": "Isaac Esteban Romero Meza", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Adonai", "pastor": "Issac Guzman Morales", "cat": "Ministros Laicos", "short": "M. L.", "zona": 4, "tel": ""}, {"iglesia": "4ª De Tapachula", "pastor": "Itiel Mateo Pérez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Monte Sinaí", "pastor": "Ivete Sayuri Méndez Torres", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "3ª De Motozintla", "pastor": "Ivón Yazmín Navarro Ventura", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 1, "tel": ""}, {"iglesia": "Camino A La Tierra", "pastor": "Jaime Lopez", "cat": "Ministros Laicos", "short": "M. L.", "zona": 4, "tel": ""}, {"iglesia": "2ª De Álvaro Obregón", "pastor": "Jairo Vidal Colomo", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 3, "tel": ""}, {"iglesia": "Puerta Del Cielo", "pastor": "Jesús Alberto Guillén Peña", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Betesda", "pastor": "Jesús Alberto Guizar Lucas", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 3, "tel": ""}, {"iglesia": "1ª De Puerto Madero", "pastor": "Jesús Noé Matías Urbina", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Joel Cruz Argueta", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Motozintla Central", "pastor": "Jonatan Aguilar Coronel", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 1, "tel": ""}, {"iglesia": "Belisario Dominguez", "pastor": "Jonatan Mateo Perez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 1, "tel": ""}, {"iglesia": "La Fe", "pastor": "Jonathan Aguilar Bartolon", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Shekiná", "pastor": "Jonathan Franco Santizo", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}, {"iglesia": "1ª De Tapachula", "pastor": "Jorge Barrientos Márquez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Chamulapa", "pastor": "Jose Ignacio Garcia Mejia", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Jose Luis Rivero Perez", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Viva México", "pastor": "Josue Mendez Roque", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Superintendente", "pastor": "Josué Barrios López", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "1ª De Huixtla", "pastor": "Josué Iván Hernández Hernández", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Kairos", "pastor": "José Alfredo Solìs Santos", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Congregación Reforma", "pastor": "Judith Patricia Jiménez Sánchez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "La Gloria De Dios", "pastor": "Julio Cesar Ley", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Tuxtla Chico", "pastor": "Karin Lorena Barrios", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "8ª De Tapachula", "pastor": "Keyla Merari Perez Montoya", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Filadelfia", "pastor": "Lucas Vázquez Cortes", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Ignacio Zaragoza", "pastor": "Marco Antonio Herrera Constantino", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Vida Nueva", "pastor": "Marco Antonio Vera Posada", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Buenos Aires", "pastor": "Marco Tulio Barrios", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Asociado", "pastor": "Mario Josué López Alvarado", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Frontera Hidalgo", "pastor": "Martha Edith Rodriguez Zavala", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Asociado", "pastor": "María Del Rosario Escobar Arrollo", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Brisas Del Mar", "pastor": "Medardo Reyes Ochoa", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Asociado", "pastor": "Merari Ortiz Luis", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Tuzantán Estacion", "pastor": "Miguel Angel Vázquez Chaleco", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Mazatán", "pastor": "Miguel Gómez Reyes", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "5 De Mayo", "pastor": "Miguel Romero Cruz", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Bethel", "pastor": "Mizael Cruz Solorzano", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Peniel", "pastor": "Narciso González García", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Guachipilín", "pastor": "Natanael De León Cigarroa", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Monte De Santidad", "pastor": "Nehemías Hernández Guzmán", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Adulam", "pastor": "Nestor Marroquin Maldonado", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Monte De Los Olivos", "pastor": "Nilton Orfeo Gerardo Morga", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "2ª De Huixtla", "pastor": "Olena Ibarra Borralles", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Plan De Iguala", "pastor": "Oscar Fernando Vicente González", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}, {"iglesia": "Mahanaìn", "pastor": "Pablo Zunún López", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Lluvias De Gracia", "pastor": "Pedro Roberto Robledo López", "cat": "Ministros Laicos", "short": "M. L.", "zona": 4, "tel": ""}, {"iglesia": "3ª De Tapachula", "pastor": "Pedro Santos Chávez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Nuevo Nacimiento", "pastor": "Raquel Bautista Chongo", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Camino De Santidad", "pastor": "Raymundo Vázquez Bernardo", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Maranatha", "pastor": "Rebeca Morales Roblero", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Arca De Salvación", "pastor": "Roberto Caleb López Alvarado", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "1ª De Ciudad Hidalgo", "pastor": "Roberto Lopez Fajardo", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Monte Horeb", "pastor": "Roberto Najera Alvarez", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Shadai", "pastor": "Rodolfo López López", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Kedusha", "pastor": "Rubber Pérez Guerrero", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Barrio Las Flores", "pastor": "Russell Tamayo Castro", "cat": "Presbíteros", "short": "Pbro.", "zona": 1, "tel": ""}, {"iglesia": "Rancho Nuevo", "pastor": "Salomón Antonio Marcos", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Barra De San José", "pastor": "Sergio A. González Monterrosa", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 3, "tel": ""}, {"iglesia": "Lázaro Cárdenas", "pastor": "Teodomiro Aguilar Ochoa", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Asociado", "pastor": "Tomaza Caballero Vazquez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Alfa Y Omega", "pastor": "Ulises Camas Marroquin", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Valeria de Paz Vera", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Marte R. Gómez", "pastor": "Victor Manuel Santis Vidal", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}];
 var LS = { pastores:'pastores-distrito', asist:'asist-distrito', visitas:'visitas-distrito', conf:'conf-distrito', hist:'historial-distrito', reunion:'reunion-distrito' };
@@ -298,9 +300,101 @@ function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.remove('hi
 function askConfirm(title, text, cb){ $('confirmTitle').textContent=title; $('confirmText').textContent=text; confirmCb=cb; $('confirmModal').classList.remove('hidden'); }
 function closeConfirm(){ $('confirmModal').classList.add('hidden'); confirmCb=null; }
 
-function guardarPastores(){ lsSet(LS.pastores, DATA); }
-function guardar(){ lsSet(LS.asist, Array.from(asist)); lsSet(LS.visitas, visitas); lsSet(LS.conf, conf); }
-function guardarReunion(){ reunion = { fecha:$('fecha').value, titulo:$('titulo').value, actividad:$('actividad').value }; lsSet(LS.reunion, reunion); }
+/* ---------- Sincronización con Firebase Firestore ----------
+   Proyecto: videoconferencia-bf1a6 · Colección: asistencia-distrito · Documento: estado
+   El navegador (localStorage) sigue siendo la copia local: sin internet la app
+   guarda ahí y al volver la conexión el estado se sube y se comparte entre
+   el celular y la computadora en tiempo real. */
+var firebaseConfig = {
+  apiKey: "AIzaSyDefoT18tEWUZm5elMlS9XoS8KULEMQW9o",
+  authDomain: "videoconferencia-bf1a6.firebaseapp.com",
+  projectId: "videoconferencia-bf1a6",
+  storageBucket: "videoconferencia-bf1a6.firebasestorage.app",
+  messagingSenderId: "449587586923",
+  appId: "1:449587586923:web:e594c0bb281252b6084e2e",
+  measurementId: "G-E6L78BXYDS"
+};
+var db = null, estadoRef = null, aplicandoRemoto = false, pushTimer = null;
+var TS_KEY = 'asistencia-sync-ts';
+var localTs = 0;
+try{ localTs = parseInt(localStorage.getItem(TS_KEY) || '0', 10) || 0; }catch(e){ localTs = 0; }
+function estadoActual(){
+  return {
+    pastores: DATA,
+    asist: Array.from(asist),
+    visitas: visitas,
+    conf: conf,
+    hist: hist,
+    reunion: reunion,
+    updatedAt: localTs
+  };
+}
+function guardarLocalTodo(){
+  lsSet(LS.pastores, DATA);
+  lsSet(LS.asist, Array.from(asist));
+  lsSet(LS.visitas, visitas);
+  lsSet(LS.conf, conf);
+  lsSet(LS.hist, hist);
+  lsSet(LS.reunion, reunion);
+}
+function pushNube(){
+  if(!estadoRef || aplicandoRemoto) return;
+  localTs = Date.now();
+  try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){}
+  var payload = estadoActual();
+  payload.updatedAt = localTs;
+  try{
+    var p = estadoRef.set(payload);
+    if(p && p.catch) p.catch(function(err){ /* sin conexión o sin permiso: queda en el navegador y se reintenta al volver la conexión */ });
+  }catch(e){}
+}
+function programarPush(){
+  if(aplicandoRemoto) return;
+  clearTimeout(pushTimer);
+  pushTimer = setTimeout(pushNube, 700);
+}
+function aplicarEstadoRemoto(d){
+  if(!d) return;
+  aplicandoRemoto = true;
+  try{
+    if(Array.isArray(d.pastores) && d.pastores.length) DATA = d.pastores;
+    asist = new Set(Array.isArray(d.asist) ? d.asist : []);
+    visitas = Array.isArray(d.visitas) ? d.visitas : [];
+    conf = (d.conf && typeof d.conf === 'object') ? d.conf : {};
+    hist = Array.isArray(d.hist) ? d.hist : [];
+    reunion = (d.reunion && typeof d.reunion === 'object') ? d.reunion : {fecha:'', titulo:'', actividad:'Reunión Pastoral'};
+    if(d.updatedAt){ localTs = d.updatedAt; try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){} }
+    guardarLocalTodo();
+    var f = $('fecha'), t = $('titulo'), a = $('actividad');
+    if(f) f.value = reunion.fecha || '';
+    if(t) t.value = reunion.titulo || '';
+    if(a) a.value = reunion.actividad || 'Reunión Pastoral';
+    render();
+  }catch(e){}
+  aplicandoRemoto = false;
+}
+function iniciarNube(){
+  try{
+    if(typeof firebase === 'undefined' || !firebase.initializeApp) return;
+    if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    try{ db.enablePersistence({ synchronizeTabs: true }).catch(function(){}); }catch(e){}
+    estadoRef = db.collection('asistencia-distrito').doc('estado');
+    estadoRef.onSnapshot(function(snap){
+      if(!snap.exists){ programarPush(); return; }
+      var d = snap.data();
+      if(!d) return;
+      if(d.updatedAt && d.updatedAt <= localTs) return;
+      aplicarEstadoRemoto(d);
+    }, function(err){ /* error de escucha (sin conexión o reglas): la app sigue con la copia local */ });
+  }catch(e){ db = null; estadoRef = null; }
+}
+window.addEventListener('online', function(){ pushNube(); });
+
+function guardarPastores(){ lsSet(LS.pastores, DATA); programarPush(); }
+function guardar(){ lsSet(LS.asist, Array.from(asist)); lsSet(LS.visitas, visitas); lsSet(LS.conf, conf); programarPush(); }
+function guardarHist(){ lsSet(LS.hist, hist); programarPush(); }
+function guardarReunion(){ reunion = { fecha:$('fecha').value, titulo:$('titulo').value, actividad:$('actividad').value }; lsSet(LS.reunion, reunion); programarPush(); }
 
 function pagina(p){
   var map = { conf:'Conf', pend:'Pend', asis:'Asis', hist:'Hist', adm:'Adm' };
@@ -478,7 +572,7 @@ function guardarHistorial(){
   var r = resumenFilas(confList, conf);
   hist.unshift({ id: Date.now(), fecha: $('fecha').value||'', titulo: $('titulo').value||'Reunión del Distrito', actividad: $('actividad').value||'',
     asist: Array.from(asist), visitas: visitas.slice(), conf: JSON.parse(JSON.stringify(conf)), pastores: confList.length, esposas: r.nEsp, hijos: r.nHij });
-  lsSet(LS.hist, hist);
+  guardarHist();
   render();
   toast('Reunión guardada en el historial.');
 }
@@ -500,7 +594,7 @@ function borrarHistorial(id){
   var h = hist.find(function(x){ return x.id===id; }); if(!h) return;
   askConfirm('Borrar reunión', '¿Borrar «' + (h.titulo||'') + '» del historial? No se puede deshacer.', function(){
     hist = hist.filter(function(x){ return x.id!==id; });
-    lsSet(LS.hist, hist);
+    guardarHist();
     render();
     toast('Reunión borrada del historial.');
   });
@@ -624,6 +718,7 @@ $('fecha').value = reunion.fecha || '';
 $('titulo').value = reunion.titulo || '';
 $('actividad').value = reunion.actividad || 'Reunión Pastoral';
 render();
+iniciarNube();
 </script>
 </body>
 </html>
