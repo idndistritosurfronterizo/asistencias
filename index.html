@@ -62,11 +62,37 @@ input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border
 .count b{display:block;font-size:25px;font-family:"Sora",sans-serif;line-height:1.1}
 .count span{font-size:12px;font-weight:700;color:var(--muted)}
 @media (max-width:420px){.counts{grid-template-columns:repeat(2,1fr)}.counts.c3{grid-template-columns:repeat(3,1fr)}.count b{font-size:21px}}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px;position:sticky;top:8px;z-index:5;background:var(--bg);padding:4px 0}
+.main-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.main-tab{padding:14px 8px;border-radius:14px;border:1.5px solid var(--night-2);background:linear-gradient(140deg,var(--night) 0%,var(--night-2) 70%,#0a5c66 140%);color:#fff;font-family:"Sora",sans-serif;font-size:17px;font-weight:800;cursor:pointer;min-height:52px;line-height:1.15}
+.main-tab.on{background:var(--teal-dark);border-color:var(--teal-dark)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tabs-sticky{position:sticky;top:0;z-index:6;background:var(--bg);padding:8px 0 6px;margin-bottom:8px}
+.lic-card{border:1.5px solid var(--blue-line);background:var(--blue-bg);border-radius:12px;padding:12px 14px;margin:8px 0}
+.lic-card .lic-name{font-size:16px;font-weight:800}
+.lic-card .lic-sub{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;font-weight:600}
+.lic-card .mentor-line{margin-top:8px;font-size:14.5px}
+.lic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lic-id{min-width:0}
+.lic-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.wa-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#25d366 0%,#1cb457 55%,#128c7e 100%);color:#fff;border:none;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:800;text-decoration:none;min-height:40px;white-space:nowrap;box-shadow:0 3px 9px rgba(18,140,126,.35)}
+.wa-btn svg{width:17px;height:17px;flex-shrink:0}
+.wa-btn:active{filter:brightness(.92)}
+.ment-fechas{margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
+.ment-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ment-row .chip{flex:1 1 auto;text-align:center}
+.cred-group-head{border-radius:12px;padding:12px 14px;margin:16px 0 4px;background:linear-gradient(140deg,var(--night) 0%,var(--night-2) 70%,#0a5c66 140%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cred-group-head b{font-family:"Sora",sans-serif;font-size:16px}
+.cred-group-head .small-btn{background:transparent;border-color:rgba(255,255,255,.5);color:#fff}
+.cred-group-head .head-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.cred-toggle{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);color:#fff;font-size:22px;font-weight:800;line-height:1;flex-shrink:0;font-family:"Sora",sans-serif}
+.cred-group-count{font-size:13px;font-weight:700;opacity:.85;margin-left:6px;white-space:nowrap}
+.cred-group-body{padding-bottom:2px}
+.config-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media (max-width:520px){.config-grid{grid-template-columns:1fr}}
 .tab{padding:10px 4px;border-radius:12px;border:1.5px solid var(--teal-dark);background:var(--card);color:var(--teal-dark);font-size:13.5px;font-weight:800;cursor:pointer;line-height:1.15}
 @media (prefers-color-scheme: dark){.tab{color:var(--teal);border-color:var(--teal)}}
 .tab.on{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark)}
-@media (max-width:520px){.tabs{grid-template-columns:repeat(3,1fr)}.tab{font-size:13px}}
+@media (max-width:680px){.tabs{grid-template-columns:repeat(3,1fr)}.tab{font-size:13px}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .chip{border:1.5px solid var(--teal-dark);color:var(--teal-dark);background:var(--card);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
 @media (prefers-color-scheme: dark){.chip{color:var(--teal);border-color:var(--teal)}}
@@ -111,6 +137,18 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;z-index:60;background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:92vw;text-align:center}
 .divider{border:none;border-top:1.5px solid var(--line);margin:16px 0}
 .search-wrap{margin-top:10px}
+.detalle{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:-2px 0 12px}
+.detalle h4{margin:14px 0 4px;font-size:14px;color:var(--teal-dark);font-family:"Sora",sans-serif}
+@media (prefers-color-scheme: dark){.detalle h4{color:var(--teal)}}
+.detalle h4:first-child{margin-top:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.asist-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.asist-row:last-child{border-bottom:none}
+.pill{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pill.ok{background:var(--green-bg);color:var(--teal-dark);border:1px solid var(--green-line)}
+@media (prefers-color-scheme: dark){.pill.ok{color:var(--teal)}}
+.pill.no{background:var(--amber-bg);color:var(--ink);border:1px solid var(--amber-line)}
 </style>
 </head>
 <body>
@@ -122,7 +160,23 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
   </div>
 </header>
 <main>
-  <div class="card">
+  <div class="tabs-sticky">
+    <nav class="main-tabs" aria-label="Secciones principales">
+      <button class="main-tab on" id="mainAct" type="button">Actividades</button>
+      <button class="main-tab" id="mainCred" type="button">Credenciales</button>
+    </nav>
+    <div id="wrapSubTabs">
+      <nav class="tabs" aria-label="Actividades">
+        <button class="tab on" id="tabC" type="button">Confirmados (previo)</button>
+        <button class="tab" id="tabP" type="button">Pendientes</button>
+        <button class="tab" id="tabA" type="button">Asistieron</button>
+        <button class="tab" id="tabH" type="button">Historial</button>
+        <button class="tab" id="tabAdm" type="button">Administración</button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="card" id="cardReunion">
     <label for="fecha">Fecha de la reunión</label>
     <input type="date" id="fecha">
     <label for="titulo">Título de la reunión</label>
@@ -131,14 +185,6 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
       <button class="btn ghost" id="btnNueva" type="button">Nueva reunión (limpiar listas)</button>
     </div>
   </div>
-
-  <nav class="tabs" aria-label="Secciones">
-    <button class="tab on" id="tabC" type="button">Confirmados (previo)</button>
-    <button class="tab" id="tabP" type="button">Pendientes</button>
-    <button class="tab" id="tabA" type="button">Asistieron</button>
-    <button class="tab" id="tabH" type="button">Historial</button>
-    <button class="tab" id="tabAdm" type="button">Administración</button>
-  </nav>
 
   <!-- CONFIRMADOS (PREVIO) -->
   <section class="card" id="pagConf">
@@ -241,6 +287,54 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
     </div>
     <div class="search-wrap"><input type="search" id="buscAdm" placeholder="Buscar por nombre o iglesia…"></div>
     <div id="adm"></div>
+    <hr class="divider">
+    <h3 style="margin-top:0">Junta de Credenciales — Coordinadores</h3>
+    <p class="note">Marca qué presbíteros son coordinadores del año y asígnales sus ministros licenciados. Lo mismo se puede hacer desde la pestaña Junta de Credenciales.</p>
+    <label for="admAnio">Año</label>
+    <div class="row">
+      <select id="admAnio" style="flex:2;min-width:0"></select>
+      <input type="number" id="admNuevoAnio" placeholder="Nuevo año" min="2000" max="2100" style="flex:1;min-width:0">
+      <button class="btn ghost" id="btnAdmAnio" type="button" style="flex:0 0 auto">Agregar año</button>
+    </div>
+    <div id="admCoord" style="margin-top:10px"></div>
+  </section>
+
+  <!-- CREDENCIALES · JUNTA DE CREDENCIALES -->
+  <section class="card hidden" id="pagJunta">
+    <h2>Credenciales — Junta de Credenciales</h2>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Coordinadores, mentoría, entrevistas y examen de los ministros licenciados, todo por año.</p>
+
+    <h3>1. Año</h3>
+    <label for="juntaAnio">Año de trabajo</label>
+    <div class="row">
+      <select id="juntaAnio" style="flex:2;min-width:0"></select>
+      <input type="number" id="juntaNuevoAnio" placeholder="Nuevo año" min="2000" max="2100" style="flex:1;min-width:0">
+      <button class="btn ghost" id="btnJuntaAnio" type="button" style="flex:0 0 auto">Agregar año</button>
+    </div>
+    <div class="counts c3">
+      <div class="count"><b id="jCoord">0</b><span>Coordinadores</span></div>
+      <div class="count"><b id="jAsig">0</b><span>Licenciados asignados</span></div>
+      <div class="count"><b id="jSin">0</b><span>Sin asignar</span></div>
+    </div>
+
+    <h3>2. Fecha de examen</h3>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Es la misma fecha para todos los ministros licenciados de este año. La calificación de cada uno se anota en su botón «Detalles».</p>
+    <div id="juntaExamenBox"></div>
+
+    <h3>3. Fechas de entrega de las mentorías</h3>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Se fijan una sola vez por año y aplican a todos los ministros licenciados, igual que la fecha de examen. En cada ministro licenciado se ven estas fechas junto a sus botones Mentoría 1, 2 y 3, que indican cuándo ya entregó la suya.</p>
+    <div id="juntaMentLimites"></div>
+
+    <hr class="divider">
+    <h3 style="margin-top:0">4. Coordinadores y grupos por coordinador</h3>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Elige un presbítero de la caja: queda como coordinador y luego le asignas sus ministros licenciados. Toca el encabezado de cada coordinador para expandir o contraer su grupo. Cada grupo muestra, por ministro licenciado, su iglesia, su zona, su botón de WhatsApp, su mentor (paso 5, tomado de los presbíteros) y sus entregas de mentoría.</p>
+    <div id="juntaCoordBox"></div>
+    <div id="juntaCoord"></div>
+
+    <h3>Buscar ministro licenciado</h3>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Escribe el nombre (o la iglesia) de un ministro licenciado y abajo aparecen los que coinciden, cada uno con todos sus detalles: su coordinador, su iglesia, su zona, su mentor, sus mentorías 1, 2 y 3, su fecha de examen y calificación, su historial de actividades, sus entrevistas y su botón de WhatsApp. Esta búsqueda es aparte: no reemplaza los grupos de coordinadores de arriba.</p>
+    <div class="search-wrap"><input type="search" id="buscLic" placeholder="Buscar ministro licenciado por nombre o iglesia…" aria-label="Buscar ministro licenciado"></div>
+    <div id="juntaBuscResultados"></div>
   </section>
 </main>
 
@@ -278,7 +372,7 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 var DATA0 = [{"iglesia": "Cristo La Roca", "pastor": "Abel Barrios Ruiz", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Jubilado", "pastor": "Abimael López Torres", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Santa Clara", "pastor": "Adaia V. Argueta Guillen", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Huanacastle", "pastor": "Agustín Quiroga Ávila", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "5ª De Tapachula", "pastor": "Alexander López Torres", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Nancillal", "pastor": "Amauri Guzmán Nolasco", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Camino Al Cielo", "pastor": "Ana Jocabed Vázquez Valles", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Asociado", "pastor": "Ana Lidia Alegria Hernandez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "6ª De Tapachula", "pastor": "Ana Vazquez Cruz", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Andrea Margarita López Miguel", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "El Campito", "pastor": "Antonio Ramirez López", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "9ª De Tapachula", "pastor": "Bartolo Escobar Rizo", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Betania", "pastor": "Belizario López Blas", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Playa Grande", "pastor": "Belsay López López", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "1ª De Álvaro Obregón", "pastor": "Belsaín Guzman Nolasco", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Huehuetán Estación", "pastor": "Bernardo Eliezer González González", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Islamapita", "pastor": "Bersabet Jiménez Pérez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "3ª De Huixtla", "pastor": "Berzain Rojas López", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Getsemani", "pastor": "Carlos Oceguera González", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Tuzantán Pueblo", "pastor": "Cielo Vázquez Herrera", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Shalom", "pastor": "Cindy Lizbeth López Miguel", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Claudia Inés Román López", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Claudio Santiago Desales", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "20 De Noviembre", "pastor": "César Ozuna López", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "2ª De Tapachula", "pastor": "David Zavala Espinosa", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Deyner Gutiérrez Ponce", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Asociado", "pastor": "Ecdar Parrazalez Gómez", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Raymundo Enrique", "pastor": "Eder De Paz Osorio", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Cacahoatán", "pastor": "Edgar Daniel Santiago Enríquez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Edras Josué Mendoza Reyes", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Eliseo González García", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "2ª De Ciudad Hidalgo", "pastor": "Elmer Celaya Escobar", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Colonia Hidalgo", "pastor": "Ever Macias Mejia", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Jubilado", "pastor": "Everardo Zarate García", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Emmanuel", "pastor": "Fabricio Vázquez Arias", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Jubilado", "pastor": "Francisco Javier Vazquez Villalobos", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "El Capulín", "pastor": "Fredy De León Juárez", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Colonia Obrera", "pastor": "Félix Améztica Madrid", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "El Arenal", "pastor": "Guillermo Saldaña Moreno", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Asociado", "pastor": "Hermelindo Gómez Reyes", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Llano La Lima", "pastor": "Inmer Flores Macías", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Iris Flores Macias", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "3ª De Ciudad Hidalgo", "pastor": "Isaac Esteban Romero Meza", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Adonai", "pastor": "Issac Guzman Morales", "cat": "Ministros Laicos", "short": "M. L.", "zona": 4, "tel": ""}, {"iglesia": "4ª De Tapachula", "pastor": "Itiel Mateo Pérez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Monte Sinaí", "pastor": "Ivete Sayuri Méndez Torres", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "3ª De Motozintla", "pastor": "Ivón Yazmín Navarro Ventura", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 1, "tel": ""}, {"iglesia": "Camino A La Tierra", "pastor": "Jaime Lopez", "cat": "Ministros Laicos", "short": "M. L.", "zona": 4, "tel": ""}, {"iglesia": "2ª De Álvaro Obregón", "pastor": "Jairo Vidal Colomo", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 3, "tel": ""}, {"iglesia": "Puerta Del Cielo", "pastor": "Jesús Alberto Guillén Peña", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Betesda", "pastor": "Jesús Alberto Guizar Lucas", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 3, "tel": ""}, {"iglesia": "1ª De Puerto Madero", "pastor": "Jesús Noé Matías Urbina", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Asociado", "pastor": "Joel Cruz Argueta", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Motozintla Central", "pastor": "Jonatan Aguilar Coronel", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 1, "tel": ""}, {"iglesia": "Belisario Dominguez", "pastor": "Jonatan Mateo Perez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 1, "tel": ""}, {"iglesia": "La Fe", "pastor": "Jonathan Aguilar Bartolon", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Shekiná", "pastor": "Jonathan Franco Santizo", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}, {"iglesia": "1ª De Tapachula", "pastor": "Jorge Barrientos Márquez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Chamulapa", "pastor": "Jose Ignacio Garcia Mejia", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Jose Luis Rivero Perez", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Viva México", "pastor": "Josue Mendez Roque", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Superintendente", "pastor": "Josué Barrios López", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "1ª De Huixtla", "pastor": "Josué Iván Hernández Hernández", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Kairos", "pastor": "José Alfredo Solìs Santos", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Congregación Reforma", "pastor": "Judith Patricia Jiménez Sánchez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "La Gloria De Dios", "pastor": "Julio Cesar Ley", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Tuxtla Chico", "pastor": "Karin Lorena Barrios", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "8ª De Tapachula", "pastor": "Keyla Merari Perez Montoya", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 4, "tel": ""}, {"iglesia": "Filadelfia", "pastor": "Lucas Vázquez Cortes", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Ignacio Zaragoza", "pastor": "Marco Antonio Herrera Constantino", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Vida Nueva", "pastor": "Marco Antonio Vera Posada", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Buenos Aires", "pastor": "Marco Tulio Barrios", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Asociado", "pastor": "Mario Josué López Alvarado", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Frontera Hidalgo", "pastor": "Martha Edith Rodriguez Zavala", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Asociado", "pastor": "María Del Rosario Escobar Arrollo", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Brisas Del Mar", "pastor": "Medardo Reyes Ochoa", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Asociado", "pastor": "Merari Ortiz Luis", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Tuzantán Estacion", "pastor": "Miguel Angel Vázquez Chaleco", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Mazatán", "pastor": "Miguel Gómez Reyes", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "5 De Mayo", "pastor": "Miguel Romero Cruz", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 5, "tel": ""}, {"iglesia": "Bethel", "pastor": "Mizael Cruz Solorzano", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Peniel", "pastor": "Narciso González García", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Guachipilín", "pastor": "Natanael De León Cigarroa", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Monte De Santidad", "pastor": "Nehemías Hernández Guzmán", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Adulam", "pastor": "Nestor Marroquin Maldonado", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Monte De Los Olivos", "pastor": "Nilton Orfeo Gerardo Morga", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "2ª De Huixtla", "pastor": "Olena Ibarra Borralles", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Plan De Iguala", "pastor": "Oscar Fernando Vicente González", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}, {"iglesia": "Mahanaìn", "pastor": "Pablo Zunún López", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Lluvias De Gracia", "pastor": "Pedro Roberto Robledo López", "cat": "Ministros Laicos", "short": "M. L.", "zona": 4, "tel": ""}, {"iglesia": "3ª De Tapachula", "pastor": "Pedro Santos Chávez", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Nuevo Nacimiento", "pastor": "Raquel Bautista Chongo", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Camino De Santidad", "pastor": "Raymundo Vázquez Bernardo", "cat": "Ministros Laicos", "short": "M. L.", "zona": 2, "tel": ""}, {"iglesia": "Maranatha", "pastor": "Rebeca Morales Roblero", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 2, "tel": ""}, {"iglesia": "Arca De Salvación", "pastor": "Roberto Caleb López Alvarado", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "1ª De Ciudad Hidalgo", "pastor": "Roberto Lopez Fajardo", "cat": "Presbíteros", "short": "Pbro.", "zona": 5, "tel": ""}, {"iglesia": "Monte Horeb", "pastor": "Roberto Najera Alvarez", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Shadai", "pastor": "Rodolfo López López", "cat": "Presbíteros", "short": "Pbro.", "zona": 4, "tel": ""}, {"iglesia": "Kedusha", "pastor": "Rubber Pérez Guerrero", "cat": "Presbíteros", "short": "Pbro.", "zona": 3, "tel": ""}, {"iglesia": "Barrio Las Flores", "pastor": "Russell Tamayo Castro", "cat": "Presbíteros", "short": "Pbro.", "zona": 1, "tel": ""}, {"iglesia": "Rancho Nuevo", "pastor": "Salomón Antonio Marcos", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Barra De San José", "pastor": "Sergio A. González Monterrosa", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": 3, "tel": ""}, {"iglesia": "Lázaro Cárdenas", "pastor": "Teodomiro Aguilar Ochoa", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Asociado", "pastor": "Tomaza Caballero Vazquez", "cat": "Ministros Licenciados", "short": "M. Lic.", "zona": "", "tel": ""}, {"iglesia": "Alfa Y Omega", "pastor": "Ulises Camas Marroquin", "cat": "Presbíteros", "short": "Pbro.", "zona": 2, "tel": ""}, {"iglesia": "Sin asignación", "pastor": "Valeria de Paz Vera", "cat": "Presbíteros", "short": "Pbro.", "zona": "", "tel": ""}, {"iglesia": "Marte R. Gómez", "pastor": "Victor Manuel Santis Vidal", "cat": "Ministros Laicos", "short": "M. L.", "zona": 3, "tel": ""}];
-var LS = { pastores:'pastores-distrito', asist:'asist-distrito', visitas:'visitas-distrito', conf:'conf-distrito', hist:'historial-distrito', reunion:'reunion-distrito' };
+var LS = { pastores:'pastores-distrito', asist:'asist-distrito', visitas:'visitas-distrito', conf:'conf-distrito', hist:'historial-distrito', reunion:'reunion-distrito', junta:'junta-distrito' };
 function lsGet(k, fb){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
@@ -288,6 +382,14 @@ var visitas = lsGet(LS.visitas, []);
 var conf = lsGet(LS.conf, {});
 var hist = lsGet(LS.hist, []);
 var reunion = lsGet(LS.reunion, {fecha:'', titulo:'', actividad:'Reunión Pastoral'});
+var junta = lsGet(LS.junta, null) || { anios:[2026], anio:2026, datos:{} };
+if(!Array.isArray(junta.anios) || !junta.anios.length) junta.anios = [2026];
+if(!junta.anio) junta.anio = junta.anios[0];
+if(!junta.datos || typeof junta.datos !== 'object') junta.datos = {};
+var juntaAbiertos = {};
+var coordAbiertos = {};
+var mentorEditando = {};
+var mentorPendiente = {};
 var filtro = 'Todos';
 var selConf = null, esposaSel = false, hijosSel = 0;
 var confirmCb = null;
@@ -326,6 +428,7 @@ function estadoActual(){
     conf: conf,
     hist: hist,
     reunion: reunion,
+    junta: junta,
     updatedAt: localTs
   };
 }
@@ -336,6 +439,7 @@ function guardarLocalTodo(){
   lsSet(LS.conf, conf);
   lsSet(LS.hist, hist);
   lsSet(LS.reunion, reunion);
+  lsSet(LS.junta, junta);
 }
 function pushNube(){
   if(!estadoRef || aplicandoRemoto) return;
@@ -363,6 +467,11 @@ function aplicarEstadoRemoto(d){
     conf = (d.conf && typeof d.conf === 'object') ? d.conf : {};
     hist = Array.isArray(d.hist) ? d.hist : [];
     reunion = (d.reunion && typeof d.reunion === 'object') ? d.reunion : {fecha:'', titulo:'', actividad:'Reunión Pastoral'};
+    if(d.junta && typeof d.junta === 'object' && Array.isArray(d.junta.anios) && d.junta.anios.length){
+      junta = d.junta;
+      if(!junta.datos || typeof junta.datos !== 'object') junta.datos = {};
+      if(!junta.anio) junta.anio = junta.anios[0];
+    }
     if(d.updatedAt){ localTs = d.updatedAt; try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){} }
     guardarLocalTodo();
     var f = $('fecha'), t = $('titulo'), a = $('actividad');
@@ -394,16 +503,33 @@ window.addEventListener('online', function(){ pushNube(); });
 function guardarPastores(){ lsSet(LS.pastores, DATA); programarPush(); }
 function guardar(){ lsSet(LS.asist, Array.from(asist)); lsSet(LS.visitas, visitas); lsSet(LS.conf, conf); programarPush(); }
 function guardarHist(){ lsSet(LS.hist, hist); programarPush(); }
+function guardarJunta(){ lsSet(LS.junta, junta); programarPush(); }
 function guardarReunion(){ reunion = { fecha:$('fecha').value, titulo:$('titulo').value, actividad:$('actividad').value }; lsSet(LS.reunion, reunion); programarPush(); }
 
+var seccionPrincipal = 'actividades';
+var subPagina = 'conf';
 function pagina(p){
-  var map = { conf:'Conf', pend:'Pend', asis:'Asis', hist:'Hist', adm:'Adm' };
-  ['conf','pend','asis','hist','adm'].forEach(function(k){ $('pag'+map[k]).classList.toggle('hidden', k!==p); });
-  $('tabC').classList.toggle('on', p==='conf');
-  $('tabP').classList.toggle('on', p==='pend');
-  $('tabA').classList.toggle('on', p==='asis');
-  $('tabH').classList.toggle('on', p==='hist');
-  $('tabAdm').classList.toggle('on', p==='adm');
+  var map = { conf:'Conf', pend:'Pend', asis:'Asis', hist:'Hist', adm:'Adm', junta:'Junta' };
+  if(p === 'junta'){
+    seccionPrincipal = 'credenciales';
+  } else {
+    seccionPrincipal = 'actividades';
+    subPagina = p;
+  }
+  var enCred = seccionPrincipal === 'credenciales';
+  ['conf','pend','asis','hist','adm','junta'].forEach(function(k){
+    var mostrar = enCred ? (k === 'junta') : (k === subPagina);
+    $('pag'+map[k]).classList.toggle('hidden', !mostrar);
+  });
+  $('cardReunion').classList.toggle('hidden', enCred);
+  $('wrapSubTabs').classList.toggle('hidden', enCred);
+  $('mainAct').classList.toggle('on', !enCred);
+  $('mainCred').classList.toggle('on', enCred);
+  $('tabC').classList.toggle('on', subPagina==='conf');
+  $('tabP').classList.toggle('on', subPagina==='pend');
+  $('tabA').classList.toggle('on', subPagina==='asis');
+  $('tabH').classList.toggle('on', subPagina==='hist');
+  $('tabAdm').classList.toggle('on', subPagina==='adm');
   render();
 }
 
@@ -486,6 +612,8 @@ function render(){
   }).join('') : '<p class="empty">Nadie confirmado todavía.</p>';
   renderHist();
   renderAdm();
+  renderJunta();
+  renderAdmJunta();
 }
 
 function renderHist(){
@@ -505,6 +633,291 @@ function renderAdm(){
     var i = DATA.indexOf(d);
     return '<div class="item att"><div><b>'+esc(d.short)+' '+esc(d.pastor)+'</b><small>'+esc(d.iglesia)+(d.zona?' · Zona '+esc(d.zona):'')+' · '+esc(d.tel||'sin teléfono')+' · '+esc(d.cat)+'</small></div><div class="acts"><button type="button" class="small-btn teal" data-editar="'+i+'">Editar</button><button type="button" class="small-btn" data-baja="'+i+'">Baja</button></div></div>';
   }).join('') : '<p class="empty">No hay pastores con ese nombre.</p>';
+}
+
+/* ---------- Junta de Credenciales ---------- */
+function jData(){
+  var y = String(junta.anio);
+  if(!junta.datos[y]) junta.datos[y] = { coords:{}, orden:[], mentor:{}, mentLimite:['','',''], ment:{}, entrevistas:{}, examen:{}, examenFecha:'' };
+  var d = junta.datos[y];
+  if(!d.coords || typeof d.coords !== 'object') d.coords = {};
+  if(!Array.isArray(d.orden)) d.orden = [];
+  if(!d.mentor || typeof d.mentor !== 'object') d.mentor = {};
+  if(!Array.isArray(d.mentLimite)) d.mentLimite = ['','',''];
+  if(!d.ment || typeof d.ment !== 'object') d.ment = {};
+  if(!d.entrevistas || typeof d.entrevistas !== 'object') d.entrevistas = {};
+  if(!d.examen || typeof d.examen !== 'object') d.examen = {};
+  if(typeof d.examenFecha !== 'string'){
+    d.examenFecha = '';
+    // Migración: si antes la fecha de examen se guardó por licenciado, se toma la primera como fecha general del año.
+    var claves = Object.keys(d.examen);
+    for(var i = 0; i < claves.length; i++){
+      if(d.examen[claves[i]] && d.examen[claves[i]].fecha){ d.examenFecha = d.examen[claves[i]].fecha; break; }
+    }
+  }
+  return d;
+}
+function nombreCorto(nombre){
+  var p = DATA.find(function(x){ return x.pastor===nombre; });
+  return p ? (p.short + ' ' + p.pastor) : nombre;
+}
+var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+function fmtFecha(iso){
+  var p = String(iso||'').split('-');
+  if(p.length !== 3) return iso || '';
+  var meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var mi = parseInt(p[1], 10) - 1;
+  return parseInt(p[2], 10) + ' ' + (meses[mi] || '') + ' ' + p[0];
+}
+function waHref(nombre){
+  var p = DATA.find(function(x){ return x.pastor===nombre; });
+  var tel = p ? String(p.tel||'').replace(/\D/g,'') : '';
+  if(tel.length === 10) tel = '52' + tel;
+  var msg = encodeURIComponent('saludos y bendiciones estimado M. Lic. ' + nombre);
+  return 'https://wa.me/' + tel + '?text=' + msg;
+}
+function listaLic(){ return DATA.filter(function(d){ return d.cat==='Ministros Licenciados'; }); }
+function listaPbro(){ return DATA.filter(function(d){ return d.cat==='Presbíteros'; }); }
+function asignadosMap(){
+  var d = jData(), s = {};
+  Object.keys(d.coords).forEach(function(c){ (d.coords[c]||[]).forEach(function(l){ s[l] = c; }); });
+  return s;
+}
+function coordsOrden(){
+  var d = jData();
+  var keys = Object.keys(d.coords);
+  var res = [];
+  (Array.isArray(d.orden) ? d.orden : []).forEach(function(c){ if(keys.indexOf(c) >= 0 && res.indexOf(c) < 0) res.push(c); });
+  var ordenData = listaPbro().map(function(p){ return p.pastor; });
+  var rest = keys.filter(function(c){ return res.indexOf(c) < 0; });
+  rest.sort(function(a,b){
+    var ia = ordenData.indexOf(a), ib = ordenData.indexOf(b);
+    if(ia<0) ia = 999; if(ib<0) ib = 999;
+    return ia - ib;
+  });
+  return res.concat(rest);
+}
+function sinAsignarList(){
+  var asig = asignadosMap();
+  return listaLic().filter(function(l){ return !asig[l.pastor]; }).map(function(l){ return l.pastor; });
+}
+function htmlAsignar(coord){
+  var opts = listaLic().map(function(l){ return '<option value="'+esc(l.pastor)+'">'+esc(l.pastor)+'</option>'; }).join('');
+  return '<div class="row" style="margin:8px 0"><select data-j-sel="'+esc(coord)+'" style="flex:2;min-width:0"><option value="">Agregar o mover un ministro licenciado…</option>'+opts+'</select><button type="button" class="btn ghost" data-j-asignar="'+esc(coord)+'" style="flex:0 0 auto">Asignar</button></div>';
+}
+function otraNorm(o){
+  if(o && typeof o === 'object') return { fecha:o.fecha||'', motivo:o.motivo||'', obs:o.obs||'' };
+  return { fecha:o||'', motivo:'', obs:'' };
+}
+function detalleLicHTML(nombre){
+  var d = jData();
+  var ent = d.entrevistas[nombre] || { presencial:'', otras:[] };
+  var ex = d.examen[nombre] || { cal:'' };
+  var h = '<div class="detalle" data-lic-box="'+esc(nombre)+'">';
+  h += '<h4>Historial de actividades a las que asistió</h4>';
+  var asistidas = hist.filter(function(m){ return (m.asist||[]).indexOf(nombre) >= 0; });
+  if(!hist.length){
+    h += '<p style="margin:0;font-size:14px;color:var(--muted)">Todavía no hay actividades guardadas en el Historial de Actividades.</p>';
+  } else if(!asistidas.length){
+    h += '<p style="margin:0;font-size:14px;color:var(--muted)">No asistió a ninguna de las '+hist.length+' actividades guardadas en el Historial.</p>';
+  } else {
+    h += asistidas.map(function(m){
+      return '<div class="asist-row"><span>'+esc(m.fecha||'Sin fecha')+' · '+esc(m.titulo||'Reunión del Distrito')+'</span><span class="pill ok">Asistió</span></div>';
+    }).join('');
+    h += '<p style="margin:6px 0 0;font-size:13.5px;color:var(--muted)">Asistió a '+asistidas.length+' de '+hist.length+' actividades guardadas en el Historial.</p>';
+  }
+  h += '<h4>Entrevista presencial</h4>';
+  h += '<label>Fecha de la entrevista presencial</label><input type="date" data-j-pres="'+esc(nombre)+'" value="'+esc(ent.presencial||'')+'">';
+  h += '<h4>Otras entrevistas</h4>';
+  var otras = (ent.otras||[]).map(otraNorm);
+  h += otras.length ? otras.map(function(o,i){
+    return '<div class="item conf"><div><b>'+esc(o.fecha||'Sin fecha')+'</b>'+(o.motivo?'<small>Motivo: '+esc(o.motivo)+'</small>':'')+(o.obs?'<small>Observaciones: '+esc(o.obs)+'</small>':'')+'</div><div class="acts"><button type="button" class="small-btn" data-j-otra-del="'+esc(nombre)+'|'+i+'">Quitar</button></div></div>';
+  }).join('') : '<p style="margin:0;font-size:14px;color:var(--muted)">Sin otras entrevistas registradas.</p>';
+  h += '<label>Fecha</label><input type="date" data-j-otra-in="'+esc(nombre)+'">';
+  h += '<label>Motivo</label><input type="text" data-j-otra-motivo="'+esc(nombre)+'" placeholder="Motivo de la entrevista">';
+  h += '<label>Observaciones</label><input type="text" data-j-otra-obs="'+esc(nombre)+'" placeholder="Observaciones">';
+  h += '<div class="row" style="margin-top:10px"><button type="button" class="btn ghost" data-j-otra-add="'+esc(nombre)+'">Agregar entrevista</button></div>';
+  h += '<h4>Examen</h4>';
+  h += '<p style="margin:0 0 6px;font-size:14.5px">Fecha del examen (para todos): <b>'+esc(d.examenFecha||'Sin asignar todavía')+'</b></p>';
+  h += '<label>Calificación</label><input type="text" inputmode="decimal" data-j-ex-cal="'+esc(nombre)+'" value="'+esc(ex.cal||'')+'" placeholder="Ej. 9.5">';
+  h += '</div>';
+  return h;
+}
+function filaLicHTML(nombre, coord){
+  var d = jData();
+  var info = DATA.find(function(x){ return x.pastor===nombre; });
+  var mentor = d.mentor[nombre] || '';
+  var pbros = listaPbro();
+  var selMentor = Object.prototype.hasOwnProperty.call(mentorPendiente, nombre) ? mentorPendiente[nombre] : mentor;
+  var opts = '<option value="">Selecciona un presbítero…</option>' + pbros.map(function(p){
+    return '<option value="'+esc(p.pastor)+'"'+(p.pastor===selMentor?' selected':'')+'>'+esc(p.short)+' '+esc(p.pastor)+'</option>';
+  }).join('');
+  var m = d.ment[nombre] || [false,false,false];
+  var editandoMentor = !mentor || !!mentorEditando[nombre];
+  var row = '<div class="lic-card">';
+  row += '<div class="lic-top"><div class="lic-id"><span class="lic-name">'+esc(nombreCorto(nombre))+'</span>';
+  row += '<span class="lic-sub">'+esc(info?info.iglesia:'')+(info&&info.zona?' · Zona '+esc(info.zona):'')+'</span></div>';
+  row += '<div class="lic-side"><a class="wa-btn" href="'+esc(waHref(nombre))+'" target="_blank" rel="noopener" aria-label="Enviar WhatsApp a '+esc(nombre)+'">'+WA_SVG+'WhatsApp</a>';
+  if(coord) row += '<button type="button" class="small-btn" data-j-quitar-lic="'+esc(coord)+'|'+esc(nombre)+'">Quitar del grupo</button>';
+  row += '</div></div>';
+  row += '<div class="mentor-line">Mentor: <b>'+(mentor?esc(nombreCorto(mentor)):'Sin mentor asignado')+'</b>';
+  if(mentor && !editandoMentor) row += ' <button type="button" class="small-btn teal" data-j-mentor-edit="'+esc(nombre)+'">Cambiar</button>';
+  row += '</div>';
+  if(editandoMentor) row += '<label style="margin-top:6px">Asignar mentor (presbítero)</label><div class="row" style="margin:0"><select data-j-mentor="'+esc(nombre)+'" style="flex:2;min-width:0" aria-label="Seleccionar presbítero como mentor de '+esc(nombre)+'">'+opts+'</select><button type="button" class="btn primary" data-j-mentor-asignar="'+esc(nombre)+'" style="flex:0 0 auto">Asignar</button></div>';
+  row += '<div class="ment-row">'
+    + [0,1,2].map(function(i){
+        return '<button type="button" class="chip'+(m[i]?' on':'')+'" data-j-ment="'+esc(nombre)+'|'+i+'">Mentoría '+(i+1)+(m[i]?' ✓':'')+'</button>';
+      }).join('')
+    + '<button type="button" class="chip" data-j-detalle="'+esc(nombre)+'">Detalles</button>'
+    + '</div>';
+  var lim = d.mentLimite || ['','',''];
+  if(lim[0] || lim[1] || lim[2]){
+    row += '<div class="ment-fechas">Fechas de entrega (para todos): ' + [0,1,2].map(function(i){
+      return 'Mentoría '+(i+1)+': <b>'+(lim[i] ? esc(fmtFecha(lim[i])) : 'sin fecha')+'</b>';
+    }).join(' · ') + '</div>';
+  }
+  if(juntaAbiertos[nombre]) row += detalleLicHTML(nombre);
+  row += '</div>';
+  return row;
+}
+function filaBusquedaHTML(nombre){
+  var d = jData();
+  var asig = asignadosMap();
+  var coord = asig[nombre] || '';
+  var info = DATA.find(function(x){ return x.pastor===nombre; });
+  var mentor = d.mentor[nombre] || '';
+  var ex = d.examen[nombre] || { cal:'' };
+  var pbros = listaPbro();
+  var selMentor = Object.prototype.hasOwnProperty.call(mentorPendiente, nombre) ? mentorPendiente[nombre] : mentor;
+  var opts = '<option value="">Selecciona un presbítero…</option>' + pbros.map(function(p){
+    return '<option value="'+esc(p.pastor)+'"'+(p.pastor===selMentor?' selected':'')+'>'+esc(p.short)+' '+esc(p.pastor)+'</option>';
+  }).join('');
+  var m = d.ment[nombre] || [false,false,false];
+  var editandoMentor = !mentor || !!mentorEditando[nombre];
+  var row = '<div class="lic-card">';
+  row += '<div class="lic-top"><div class="lic-id"><span class="lic-name">'+esc(nombreCorto(nombre))+'</span>';
+  row += '<span class="lic-sub">'+esc(info?info.iglesia:'')+(info&&info.zona?' · Zona '+esc(info.zona):'')+'</span></div>';
+  row += '<div class="lic-side"><a class="wa-btn" href="'+esc(waHref(nombre))+'" target="_blank" rel="noopener" aria-label="Enviar WhatsApp a '+esc(nombre)+'">'+WA_SVG+'WhatsApp</a>';
+  row += '</div></div>';
+  row += '<div class="mentor-line">Coordinador: <b>'+(coord?esc(nombreCorto(coord)):'Sin coordinador asignado')+'</b></div>';
+  row += '<div class="mentor-line">Mentor: <b>'+(mentor?esc(nombreCorto(mentor)):'Sin mentor asignado')+'</b>';
+  if(mentor && !editandoMentor) row += ' <button type="button" class="small-btn teal" data-j-mentor-edit="'+esc(nombre)+'">Cambiar</button>';
+  row += '</div>';
+  if(editandoMentor) row += '<label style="margin-top:6px">Asignar mentor (presbítero)</label><div class="row" style="margin:0"><select data-j-mentor="'+esc(nombre)+'" style="flex:2;min-width:0" aria-label="Seleccionar presbítero como mentor de '+esc(nombre)+'">'+opts+'</select><button type="button" class="btn primary" data-j-mentor-asignar="'+esc(nombre)+'" style="flex:0 0 auto">Asignar</button></div>';
+  row += '<div class="ment-row">'
+    + [0,1,2].map(function(i){
+        return '<button type="button" class="chip'+(m[i]?' on':'')+'" data-j-ment="'+esc(nombre)+'|'+i+'">Mentoría '+(i+1)+(m[i]?' ✓':'')+'</button>';
+      }).join('')
+    + '</div>';
+  var lim = d.mentLimite || ['','',''];
+  if(lim[0] || lim[1] || lim[2]){
+    row += '<div class="ment-fechas">Fechas de entrega (para todos): ' + [0,1,2].map(function(i){
+      return 'Mentoría '+(i+1)+': <b>'+(lim[i] ? esc(fmtFecha(lim[i])) : 'sin fecha')+'</b>';
+    }).join(' · ') + '</div>';
+  }
+  row += '<div class="ment-fechas">Examen: <b>'+(d.examenFecha ? esc(fmtFecha(d.examenFecha)) : 'sin fecha asignada')+'</b> · Calificación: <b>'+(ex.cal ? esc(ex.cal) : 'sin calificación')+'</b></div>';
+  row += detalleLicHTML(nombre);
+  row += '</div>';
+  return row;
+}
+function renderJunta(){
+  var sel = $('juntaAnio'); if(!sel) return;
+  sel.innerHTML = junta.anios.map(function(y){ return '<option value="'+y+'"'+(+y===+junta.anio?' selected':'')+'>'+y+'</option>'; }).join('');
+  var d = jData();
+  var coords = coordsOrden();
+  var sin = sinAsignarList();
+  var asig = asignadosMap();
+  $('jCoord').textContent = coords.length;
+  $('jAsig').textContent = Object.keys(asig).length;
+  $('jSin').textContent = sin.length;
+  // 2. Fecha de examen general del año (para todos los ministros licenciados)
+  var exBox = $('juntaExamenBox');
+  if(exBox) exBox.innerHTML = '<label>Fecha del examen</label><input type="date" data-j-examen-global value="'+esc(d.examenFecha||'')+'">';
+  // 5. Las 3 fechas de entrega de mentorías del año
+  var limBox = $('juntaMentLimites');
+  if(limBox) limBox.innerHTML = '<div class="config-grid">' + [0,1,2].map(function(i){
+    return '<div><label>Entrega · Mentoría '+(i+1)+'</label><input type="date" data-j-limite="'+i+'" value="'+esc(d.mentLimite[i]||'')+'"></div>';
+  }).join('') + '</div>';
+  // 3. Caja con todos los presbíteros para registrar coordinadores
+  var disp = listaPbro().filter(function(p){ return !Object.prototype.hasOwnProperty.call(d.coords, p.pastor); });
+  $('juntaCoordBox').innerHTML = '<label for="juntaPbroSel">Caja de presbíteros</label>'
+    + '<div class="row"><select id="juntaPbroSel" style="flex:2;min-width:0"><option value="">Selecciona un presbítero…</option>'
+    + disp.map(function(p){ return '<option value="'+esc(p.pastor)+'">'+esc(p.pastor)+'</option>'; }).join('')
+    + '</select><button type="button" class="btn primary" data-j-add-coord style="flex:0 0 auto">Agregar coordinador</button></div>'
+    + (disp.length ? '' : '<p class="note">Todos los presbíteros ya son coordinadores de este año.</p>');
+  // Grupos por coordinador: desplegables, contraídos al inicio. Cada ministro licenciado conserva iglesia, zona, WhatsApp, mentor y mentorías.
+  var h = '';
+  if(!coords.length) h += '<p class="empty">Todavía no hay coordinadores para '+esc(junta.anio)+'. Elige un presbítero en la caja de arriba.</p>';
+  coords.forEach(function(c){
+    var lics = (d.coords[c]||[]).slice();
+    var abierto = !!coordAbiertos[c];
+    var icono = abierto ? '−' : '+';
+    var flecha = abierto ? '▾' : '▸';
+    h += '<div class="cred-group-head" data-j-group-toggle="'+esc(c)+'" role="button" tabindex="0" aria-expanded="'+(abierto?'true':'false')+'" aria-label="Coordinador '+esc(c)+', '+(abierto?'expandido':'contraído')+'"><b>Coordinador: '+esc(nombreCorto(c))+'<span class="cred-group-count">'+lics.length+' ministro(s)</span></b><span class="head-actions"><span class="cred-toggle" aria-hidden="true">'+flecha+' '+icono+'</span><button type="button" class="small-btn" data-j-coord-del="'+esc(c)+'">Quitar coordinador</button></span></div>';
+    if(abierto){
+      h += '<div class="cred-group-body">';
+      h += '<p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">'+lics.length+' ministro(s) licenciado(s) en este grupo</p>';
+      h += htmlAsignar(c);
+      h += lics.length ? lics.map(function(nombre){ return filaLicHTML(nombre, c); }).join('') : '<p class="empty">Sin ministros licenciados asignados todavía.</p>';
+      h += '</div>';
+    }
+  });
+  if(sin.length){
+    var abiertoSin = !!coordAbiertos['__sin__'];
+    var iconoSin = abiertoSin ? '−' : '+';
+    var flechaSin = abiertoSin ? '▾' : '▸';
+    h += '<div class="cred-group-head" data-j-group-toggle="__sin__" role="button" tabindex="0" aria-expanded="'+(abiertoSin?'true':'false')+'" aria-label="Sin coordinador asignado, '+(abiertoSin?'expandido':'contraído')+'"><b>Sin coordinador asignado<span class="cred-group-count">'+sin.length+' ministro(s)</span></b><span class="head-actions"><span class="cred-toggle" aria-hidden="true">'+flechaSin+' '+iconoSin+'</span></span></div>';
+    if(abiertoSin){
+      h += '<div class="cred-group-body">';
+      h += '<p style="margin:4px 0 0;font-size:13.5px;color:var(--muted)">'+sin.length+' ministro(s) licenciado(s) todavía sin grupo</p>';
+      h += sin.map(function(nombre){ return filaLicHTML(nombre, null); }).join('');
+      h += '</div>';
+    }
+  }
+  $('juntaCoord').innerHTML = h;
+  // Búsqueda aparte de ministros licenciados (después del punto 3): muestra los que coinciden con todos sus detalles.
+  var buscBox = $('juntaBuscResultados');
+  var buscInput = $('buscLic');
+  if(buscBox && buscInput){
+    var qLic = norm(buscInput.value || '').trim();
+    if(!qLic){
+      buscBox.innerHTML = '';
+    } else {
+      var resultados = listaLic().filter(function(l){
+        return norm(l.pastor).indexOf(qLic) >= 0 || norm(l.iglesia).indexOf(qLic) >= 0;
+      });
+      buscBox.innerHTML = resultados.length
+        ? '<p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">'+resultados.length+' ministro(s) licenciado(s) que coinciden:</p>' + resultados.map(function(l){ return filaBusquedaHTML(l.pastor); }).join('')
+        : '<p class="empty">Ningún ministro licenciado coincide con esa búsqueda.</p>';
+    }
+  }
+}
+function renderAdmJunta(){
+  var sel = $('admAnio'); if(!sel) return;
+  sel.innerHTML = junta.anios.map(function(y){ return '<option value="'+y+'"'+(+y===+junta.anio?' selected':'')+'>'+y+'</option>'; }).join('');
+  var d = jData();
+  $('admCoord').innerHTML = listaPbro().map(function(p){
+    var es = Object.prototype.hasOwnProperty.call(d.coords, p.pastor);
+    var row = '<div class="item '+(es?'att':'conf')+'"><div><b>'+esc(p.short)+' '+esc(p.pastor)+'</b><small>'+esc(p.iglesia)+(p.zona?' · Zona '+esc(p.zona):'')+(es?' · Coordinador '+esc(junta.anio)+' · '+(d.coords[p.pastor].length)+' asignado(s)':'')+'</small></div><div class="acts"><button type="button" class="small-btn teal" data-j-coord-toggle="'+esc(p.pastor)+'">'+(es?'Quitar de coordinador':'Marcar coordinador')+'</button></div></div>';
+    if(es){
+      row += htmlAsignar(p.pastor);
+      row += d.coords[p.pastor].length ? d.coords[p.pastor].map(function(nombre){
+        return '<div class="item conf"><div><b>'+esc(nombre)+'</b></div><div class="acts"><button type="button" class="small-btn" data-j-quitar-lic="'+esc(p.pastor)+'|'+esc(nombre)+'">Quitar</button></div></div>';
+      }).join('') : '<p class="empty">Sin ministros licenciados asignados.</p>';
+    }
+    return row;
+  }).join('');
+}
+function agregarAnio(inputId){
+  var v = parseInt($(inputId).value, 10);
+  if(!v || v < 2000 || v > 2100){ toast('Escribe un año válido.'); return; }
+  if(junta.anios.indexOf(v) >= 0){ junta.anio = v; guardarJunta(); render(); toast('Ya estás en el año '+v+'.'); return; }
+  junta.anios.push(v);
+  junta.anios.sort(function(a,b){ return a-b; });
+  junta.anio = v;
+  guardarJunta();
+  render();
+  toast('Año '+v+' agregado.');
 }
 
 /* ---------- Excel ---------- */
@@ -629,6 +1042,20 @@ function guardarAdm(){
     if(viejo !== nombre){
       if(asist.has(viejo)){ asist.delete(viejo); asist.add(nombre); }
       if(conf[viejo]){ conf[nombre] = conf[viejo]; delete conf[viejo]; }
+      Object.keys(junta.datos||{}).forEach(function(y){
+        var jd = junta.datos[y]; if(!jd) return;
+        if(jd.coords){
+          if(Object.prototype.hasOwnProperty.call(jd.coords, viejo)){ jd.coords[nombre] = jd.coords[viejo]; delete jd.coords[viejo]; }
+          Object.keys(jd.coords).forEach(function(c){ jd.coords[c] = (jd.coords[c]||[]).map(function(x){ return x===viejo ? nombre : x; }); });
+        }
+        if(Array.isArray(jd.orden)) jd.orden = jd.orden.map(function(x){ return x===viejo ? nombre : x; });
+        if(jd.mentor){
+          if(jd.mentor[viejo]){ jd.mentor[nombre] = jd.mentor[viejo]; delete jd.mentor[viejo]; }
+          Object.keys(jd.mentor).forEach(function(k){ if(jd.mentor[k]===viejo) jd.mentor[k] = nombre; });
+        }
+        ['ment','entrevistas','examen'].forEach(function(k){ if(jd[k] && jd[k][viejo]){ jd[k][nombre] = jd[k][viejo]; delete jd[k][viejo]; } });
+      });
+      guardarJunta();
     }
     DATA[+idx] = rec;
     toast('Datos actualizados.');
@@ -643,6 +1070,20 @@ function bajaAdm(i){
   askConfirm('Dar de baja', '¿Dar de baja a ' + d.pastor + '? Ya no aparecerá en las listas.', function(){
     asist.delete(d.pastor);
     delete conf[d.pastor];
+    Object.keys(junta.datos||{}).forEach(function(y){
+      var jd = junta.datos[y]; if(!jd) return;
+      if(jd.coords){
+        delete jd.coords[d.pastor];
+        Object.keys(jd.coords).forEach(function(c){ jd.coords[c] = (jd.coords[c]||[]).filter(function(x){ return x!==d.pastor; }); });
+      }
+      if(Array.isArray(jd.orden)) jd.orden = jd.orden.filter(function(x){ return x!==d.pastor; });
+      if(jd.mentor){
+        delete jd.mentor[d.pastor];
+        Object.keys(jd.mentor).forEach(function(k){ if(jd.mentor[k]===d.pastor) delete jd.mentor[k]; });
+      }
+      ['ment','entrevistas','examen'].forEach(function(k){ if(jd[k]) delete jd[k][d.pastor]; });
+    });
+    guardarJunta();
     DATA.splice(i,1);
     guardarPastores(); guardar();
     render();
@@ -672,9 +1113,194 @@ $('tabP').addEventListener('click', function(){ pagina('pend'); });
 $('tabA').addEventListener('click', function(){ pagina('asis'); });
 $('tabH').addEventListener('click', function(){ pagina('hist'); });
 $('tabAdm').addEventListener('click', function(){ pagina('adm'); });
+$('mainAct').addEventListener('click', function(){ pagina(subPagina || 'conf'); });
+$('mainCred').addEventListener('click', function(){ pagina('junta'); });
+$('btnJuntaAnio').addEventListener('click', function(){ agregarAnio('juntaNuevoAnio'); });
+$('btnAdmAnio').addEventListener('click', function(){ agregarAnio('admNuevoAnio'); });
+
+/* ---------- Eventos de la Junta de Credenciales ---------- */
+document.addEventListener('click', function(e){
+  var t = e.target.closest('[data-j-group-toggle],[data-j-coord-toggle],[data-j-add-coord],[data-j-coord-del],[data-j-asignar],[data-j-quitar-lic],[data-j-detalle],[data-j-ment],[data-j-otra-add],[data-j-otra-del],[data-j-mentor-edit],[data-j-mentor-asignar]');
+  if(!t) return;
+  var d = jData();
+  if(t.hasAttribute('data-j-group-toggle')){
+    var gKey = t.getAttribute('data-j-group-toggle');
+    coordAbiertos[gKey] = !coordAbiertos[gKey];
+    render();
+  }
+  else if(t.hasAttribute('data-j-add-coord')){
+    var selP = $('juntaPbroSel');
+    if(!selP || !selP.value){ toast('Elige un presbítero de la caja.'); return; }
+    var nc = selP.value;
+    if(!d.coords[nc]) d.coords[nc] = [];
+    if(d.orden.indexOf(nc) < 0) d.orden.push(nc);
+    guardarJunta(); render();
+    toast(nc + ' es el coordinador ' + (coordsOrden().indexOf(nc) + 1) + ' de ' + junta.anio + '.');
+  }
+  else if(t.hasAttribute('data-j-coord-del')){
+    var cd = t.getAttribute('data-j-coord-del');
+    askConfirm('Quitar coordinador', 'Se quita a ' + cd + ' como coordinador de ' + junta.anio + ' y sus ministros licenciados quedan sin asignar.', function(){
+      var dd = jData();
+      delete dd.coords[cd];
+      dd.orden = (dd.orden||[]).filter(function(x){ return x!==cd; });
+      guardarJunta(); render();
+      toast('Coordinador quitado.');
+    });
+  }
+  else if(t.hasAttribute('data-j-coord-toggle')){
+    var c = t.getAttribute('data-j-coord-toggle');
+    if(Object.prototype.hasOwnProperty.call(d.coords, c)){
+      askConfirm('Quitar coordinador', 'Se quita a ' + c + ' como coordinador de ' + junta.anio + ' y sus ministros licenciados quedan sin asignar.', function(){
+        var dd = jData();
+        delete dd.coords[c];
+        dd.orden = (dd.orden||[]).filter(function(x){ return x!==c; });
+        guardarJunta(); render();
+        toast('Coordinador quitado.');
+      });
+    } else {
+      d.coords[c] = [];
+      if(d.orden.indexOf(c) < 0) d.orden.push(c);
+      guardarJunta(); render();
+      toast(c + ' es coordinador de ' + junta.anio + '.');
+    }
+  }
+  else if(t.hasAttribute('data-j-asignar')){
+    var coord = t.getAttribute('data-j-asignar');
+    var sel = null;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-j-sel]'), function(s){
+      if(s.getAttribute('data-j-sel')===coord && s.offsetParent !== null) sel = s;
+    });
+    if(!sel || !sel.value){ toast('Elige un ministro licenciado.'); return; }
+    var lic = sel.value;
+    var asig = asignadosMap();
+    if(asig[lic] && asig[lic] !== coord) d.coords[asig[lic]] = (d.coords[asig[lic]]||[]).filter(function(x){ return x!==lic; });
+    if(!d.coords[coord]) d.coords[coord] = [];
+    if(d.coords[coord].indexOf(lic) < 0) d.coords[coord].push(lic);
+    guardarJunta(); render();
+    toast(lic + ' asignado a ' + coord + '.');
+  }
+  else if(t.hasAttribute('data-j-quitar-lic')){
+    var parts = t.getAttribute('data-j-quitar-lic').split('|');
+    var cc = parts[0], ll = parts.slice(1).join('|');
+    if(d.coords[cc]) d.coords[cc] = d.coords[cc].filter(function(x){ return x!==ll; });
+    guardarJunta(); render();
+    toast(ll + ' quedó sin coordinador.');
+  }
+  else if(t.hasAttribute('data-j-mentor-edit')){
+    var nMentorEdit = t.getAttribute('data-j-mentor-edit');
+    mentorEditando[nMentorEdit] = true;
+    mentorPendiente[nMentorEdit] = d.mentor[nMentorEdit] || '';
+    render();
+  }
+  else if(t.hasAttribute('data-j-mentor-asignar')){
+    var nMentorAsig = t.getAttribute('data-j-mentor-asignar');
+    var selMentorEl = null;
+    var cardMentor = t.closest('.lic-card');
+    if(cardMentor) selMentorEl = cardMentor.querySelector('[data-j-mentor]');
+    if(!selMentorEl){
+      Array.prototype.forEach.call(document.querySelectorAll('[data-j-mentor]'), function(s){
+        if(s.getAttribute('data-j-mentor')===nMentorAsig && s.offsetParent !== null) selMentorEl = s;
+      });
+    }
+    var valorMentor = selMentorEl ? selMentorEl.value : (Object.prototype.hasOwnProperty.call(mentorPendiente, nMentorAsig) ? mentorPendiente[nMentorAsig] : '');
+    if(!valorMentor){ toast('Elige un presbítero de la lista y luego presiona Asignar.'); return; }
+    d.mentor[nMentorAsig] = valorMentor;
+    delete mentorPendiente[nMentorAsig];
+    mentorEditando[nMentorAsig] = false;
+    guardarJunta(); render();
+    toast('Mentor de ' + nMentorAsig + ': ' + valorMentor + '.');
+  }
+  else if(t.hasAttribute('data-j-detalle')){
+    var n = t.getAttribute('data-j-detalle');
+    juntaAbiertos[n] = !juntaAbiertos[n];
+    render();
+  }
+  else if(t.hasAttribute('data-j-ment')){
+    var p2 = t.getAttribute('data-j-ment').split('|');
+    var nm = p2.slice(0, p2.length-1).join('|'), idx = +p2[p2.length-1];
+    if(!d.ment[nm]) d.ment[nm] = [false,false,false];
+    d.ment[nm][idx] = !d.ment[nm][idx];
+    guardarJunta(); render();
+    toast(nm + ' · Mentoría ' + (idx+1) + ': ' + (d.ment[nm][idx] ? 'entregado' : 'pendiente') + '.');
+  }
+  else if(t.hasAttribute('data-j-otra-add')){
+    var n4 = t.getAttribute('data-j-otra-add');
+    var box = t.closest('[data-lic-box]');
+    var inp = box ? box.querySelector('[data-j-otra-in]') : null;
+    var mot = box ? box.querySelector('[data-j-otra-motivo]') : null;
+    var obs = box ? box.querySelector('[data-j-otra-obs]') : null;
+    if(!inp || !inp.value){ toast('Elige la fecha de la entrevista.'); return; }
+    if(!d.entrevistas[n4]) d.entrevistas[n4] = { presencial:'', otras:[] };
+    if(!Array.isArray(d.entrevistas[n4].otras)) d.entrevistas[n4].otras = [];
+    d.entrevistas[n4].otras = d.entrevistas[n4].otras.map(otraNorm);
+    d.entrevistas[n4].otras.push({ fecha: inp.value, motivo: mot ? mot.value.trim() : '', obs: obs ? obs.value.trim() : '' });
+    d.entrevistas[n4].otras.sort(function(a,b){ return String(a.fecha).localeCompare(String(b.fecha)); });
+    guardarJunta(); render();
+    toast('Entrevista agregada.');
+  }
+  else if(t.hasAttribute('data-j-otra-del')){
+    var p3 = t.getAttribute('data-j-otra-del').split('|');
+    var n5 = p3.slice(0, p3.length-1).join('|'), i5 = +p3[p3.length-1];
+    if(d.entrevistas[n5] && Array.isArray(d.entrevistas[n5].otras)) d.entrevistas[n5].otras.splice(i5, 1);
+    guardarJunta(); render();
+    toast('Entrevista quitada.');
+  }
+});
+document.addEventListener('keydown', function(e){
+  if(e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target && e.target.closest ? e.target.closest('[data-j-group-toggle]') : null;
+  if(!t) return;
+  if(e.target !== t) return;
+  e.preventDefault();
+  var gKey = t.getAttribute('data-j-group-toggle');
+  coordAbiertos[gKey] = !coordAbiertos[gKey];
+  render();
+});
+document.addEventListener('change', function(e){
+  var t = e.target;
+  if(t.id === 'juntaAnio' || t.id === 'admAnio'){ junta.anio = +t.value; coordAbiertos = {}; guardarJunta(); render(); return; }
+  var d = jData();
+  if(t.hasAttribute && t.hasAttribute('data-j-examen-global')){
+    d.examenFecha = t.value;
+    guardarJunta(); render();
+    toast(t.value ? ('Fecha de examen para todos: ' + t.value + '.') : 'Fecha de examen borrada.');
+  }
+  else if(t.hasAttribute && t.hasAttribute('data-j-mentor')){
+    // Solo se guarda la selección pendiente: el mentor se asigna al presionar el botón «Asignar».
+    var nm = t.getAttribute('data-j-mentor');
+    mentorPendiente[nm] = t.value;
+  }
+  else if(t.hasAttribute && t.hasAttribute('data-j-limite')){
+    d.mentLimite[+t.getAttribute('data-j-limite')] = t.value;
+    guardarJunta();
+    toast('Fecha límite de la mentoría guardada.');
+  }
+  else if(t.hasAttribute && t.hasAttribute('data-j-pres')){
+    var n = t.getAttribute('data-j-pres');
+    if(!d.entrevistas[n]) d.entrevistas[n] = { presencial:'', otras:[] };
+    d.entrevistas[n].presencial = t.value;
+    guardarJunta();
+    toast('Fecha de la entrevista presencial guardada.');
+  }
+  else if(t.hasAttribute && t.hasAttribute('data-j-ex-fecha')){
+    var n2 = t.getAttribute('data-j-ex-fecha');
+    if(!d.examen[n2]) d.examen[n2] = { fecha:'', cal:'' };
+    d.examen[n2].fecha = t.value;
+    guardarJunta();
+    toast('Fecha del examen guardada.');
+  }
+  else if(t.hasAttribute && t.hasAttribute('data-j-ex-cal')){
+    var n3 = t.getAttribute('data-j-ex-cal');
+    if(!d.examen[n3]) d.examen[n3] = { fecha:'', cal:'' };
+    d.examen[n3].cal = t.value;
+    guardarJunta();
+    toast('Calificación guardada.');
+  }
+});
 $('busc').addEventListener('input', render);
 $('buscC').addEventListener('input', render);
 $('buscAdm').addEventListener('input', renderAdm);
+$('buscLic').addEventListener('input', render);
 $('fecha').addEventListener('change', guardarReunion);
 $('titulo').addEventListener('input', guardarReunion);
 $('actividad').addEventListener('input', guardarReunion);
