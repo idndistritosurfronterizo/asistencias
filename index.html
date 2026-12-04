@@ -74,7 +74,7 @@ input:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border
 .lic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .lic-id{min-width:0}
 .lic-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
-.wa-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#25d366 0%,#1cb457 55%,#128c7e 100%);color:#fff;border:none;border-radius:999px;padding:9px 15px;font-size:14px;font-weight:800;text-decoration:none;min-height:40px;white-space:nowrap;box-shadow:0 3px 9px rgba(18,140,126,.35)}
+.wa-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#25d366 0%,#1cb457 55%,#128c7e 100%);color:#fff;border:none;border-radius:999px;padding:9px 15px;font-family:inherit;font-size:14px;font-weight:800;text-decoration:none;min-height:40px;white-space:nowrap;cursor:pointer;box-shadow:0 3px 9px rgba(18,140,126,.35)}
 .wa-btn svg{width:17px;height:17px;flex-shrink:0}
 .wa-btn:active{filter:brightness(.92)}
 .ment-fechas{margin-top:8px;font-size:12.5px;color:var(--muted);font-weight:600;line-height:1.55}
@@ -362,6 +362,20 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
     <div class="row" style="margin-top:16px">
       <button class="btn primary" id="btnConfirmYes" type="button">Sí, continuar</button>
       <button class="btn ghost" id="btnConfirmNo" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal para capturar el teléfono de WhatsApp de un pastor -->
+<div class="modal hidden" id="waModal">
+  <div class="box">
+    <h2 id="waModalNombre"></h2>
+    <p class="sub" id="waModalSub"></p>
+    <label for="waTelInput">Número de WhatsApp (10 dígitos)</label>
+    <input type="tel" id="waTelInput" inputmode="tel" autocomplete="tel" placeholder="Ej. 962 123 4567">
+    <div class="row" style="margin-top:16px">
+      <button class="btn primary" id="btnWaGuardar" type="button">Guardar y abrir WhatsApp</button>
+      <button class="btn ghost" id="btnWaCancelar" type="button">Cancelar</button>
     </div>
   </div>
 </div>
@@ -750,12 +764,55 @@ function fmtFecha(iso){
   var mi = parseInt(p[1], 10) - 1;
   return parseInt(p[2], 10) + ' ' + (meses[mi] || '') + ' ' + p[0];
 }
-function waHref(nombre){
+function waTel(nombre){
   var p = DATA.find(function(x){ return x.pastor===nombre; });
   var tel = p ? String(p.tel||'').replace(/\D/g,'') : '';
   if(tel.length === 10) tel = '52' + tel;
-  var msg = encodeURIComponent('saludos y bendiciones estimado M. Lic. ' + nombre);
-  return 'https://wa.me/' + tel + '?text=' + msg;
+  else if(tel.length === 12 && tel.indexOf('52') === 0) tel = tel;
+  else if(tel.length < 10) tel = '';
+  return tel;
+}
+function waMensaje(nombre){
+  return 'Saludos y bendiciones estimado pastor ' + nombre;
+}
+function waHref(nombre){
+  // Sin número guardado NO se arma el enlace: wa.me sin número solo abre
+  // WhatsApp en general (a elegir contacto), no el chat de este pastor.
+  var tel = waTel(nombre);
+  if(!tel) return '';
+  return 'https://wa.me/' + tel + '?text=' + encodeURIComponent(waMensaje(nombre));
+}
+function waBtnHTML(nombre){
+  var href = waHref(nombre);
+  if(href) return '<a class="wa-btn" href="'+esc(href)+'" target="_blank" rel="noopener" aria-label="Enviar WhatsApp a '+esc(nombre)+'">'+WA_SVG+'WhatsApp</a>';
+  return '<button type="button" class="wa-btn" data-j-wa="'+esc(nombre)+'" aria-label="Agregar el teléfono de '+esc(nombre)+' y abrir su WhatsApp">'+WA_SVG+'WhatsApp</button>';
+}
+var waPendiente = null;
+function abrirWaSinTel(nombre){
+  waPendiente = nombre;
+  var p = DATA.find(function(x){ return x.pastor===nombre; });
+  $('waModalNombre').textContent = p ? (p.short + ' ' + p.pastor) : nombre;
+  $('waModalSub').textContent = 'Este pastor todavía no tiene teléfono guardado en la app, y sin número WhatsApp no puede abrir su contacto directo. Escribe su número: queda guardado en su registro y se abre su chat con el mensaje ya preparado.';
+  $('waTelInput').value = '';
+  $('waModal').classList.remove('hidden');
+  setTimeout(function(){ try{ $('waTelInput').focus(); }catch(e){} }, 60);
+}
+function cerrarWaModal(){ $('waModal').classList.add('hidden'); waPendiente = null; }
+function guardarTelYAbrirWa(){
+  if(!waPendiente) return;
+  var digitos = String($('waTelInput').value || '').replace(/\D/g,'');
+  if(digitos.length === 12 && digitos.indexOf('52') === 0) digitos = digitos.slice(2);
+  if(digitos.length !== 10){ toast('Escribe el número de WhatsApp a 10 dígitos.'); return; }
+  var p = DATA.find(function(x){ return x.pastor===waPendiente; });
+  if(!p){ cerrarWaModal(); return; }
+  p.tel = digitos;
+  guardarPastores();
+  var href = waHref(waPendiente);
+  var nombreP = p.pastor;
+  cerrarWaModal();
+  renderJunta();
+  toast('Teléfono guardado. Abriendo el WhatsApp de ' + nombreP + '…');
+  if(href) window.open(href, '_blank');
 }
 function listaLic(){ return DATA.filter(function(d){ return d.cat==='Ministros Licenciados'; }); }
 function listaPbro(){ return DATA.filter(function(d){ return d.cat==='Presbíteros'; }); }
@@ -838,7 +895,7 @@ function filaLicHTML(nombre, coord){
   var row = '<div class="lic-card">';
   row += '<div class="lic-top"><div class="lic-id"><span class="lic-name">'+esc(nombreCorto(nombre))+'</span>';
   row += '<span class="lic-sub">'+esc(info?info.iglesia:'')+(info&&info.zona?' · Zona '+esc(info.zona):'')+'</span></div>';
-  row += '<div class="lic-side"><a class="wa-btn" href="'+esc(waHref(nombre))+'" target="_blank" rel="noopener" aria-label="Enviar WhatsApp a '+esc(nombre)+'">'+WA_SVG+'WhatsApp</a>';
+  row += '<div class="lic-side">' + waBtnHTML(nombre);
   if(coord) row += '<button type="button" class="small-btn" data-j-quitar-lic="'+esc(coord)+'|'+esc(nombre)+'">Quitar del grupo</button>';
   row += '</div></div>';
   row += '<div class="mentor-line">Mentor: <b>'+(mentor?esc(nombreCorto(mentor)):'Sin mentor asignado')+'</b>';
@@ -878,7 +935,7 @@ function filaBusquedaHTML(nombre){
   var row = '<div class="lic-card">';
   row += '<div class="lic-top"><div class="lic-id"><span class="lic-name">'+esc(nombreCorto(nombre))+'</span>';
   row += '<span class="lic-sub">'+esc(info?info.iglesia:'')+(info&&info.zona?' · Zona '+esc(info.zona):'')+'</span></div>';
-  row += '<div class="lic-side"><a class="wa-btn" href="'+esc(waHref(nombre))+'" target="_blank" rel="noopener" aria-label="Enviar WhatsApp a '+esc(nombre)+'">'+WA_SVG+'WhatsApp</a>';
+  row += '<div class="lic-side">' + waBtnHTML(nombre);
   row += '</div></div>';
   row += '<div class="mentor-line">Coordinador: <b>'+(coord?esc(nombreCorto(coord)):'Sin coordinador asignado')+'</b></div>';
   row += '<div class="mentor-line">Mentor: <b>'+(mentor?esc(nombreCorto(mentor)):'Sin mentor asignado')+'</b>';
@@ -1201,7 +1258,7 @@ $('btnAdmAnio').addEventListener('click', function(){ agregarAnio('admNuevoAnio'
 
 /* ---------- Eventos de la Junta de Credenciales ---------- */
 document.addEventListener('click', function(e){
-  var t = e.target.closest('[data-j-group-toggle],[data-j-coord-toggle],[data-j-add-coord],[data-j-coord-del],[data-j-asignar],[data-j-quitar-lic],[data-j-detalle],[data-j-ment],[data-j-otra-add],[data-j-otra-del],[data-j-mentor-edit],[data-j-mentor-asignar]');
+  var t = e.target.closest('[data-j-group-toggle],[data-j-coord-toggle],[data-j-add-coord],[data-j-coord-del],[data-j-asignar],[data-j-quitar-lic],[data-j-detalle],[data-j-ment],[data-j-otra-add],[data-j-otra-del],[data-j-mentor-edit],[data-j-mentor-asignar],[data-j-wa]');
   if(!t) return;
   var d = jData();
   if(t.hasAttribute('data-j-group-toggle')){
@@ -1290,6 +1347,9 @@ document.addEventListener('click', function(e){
     mentorEditando[nMentorAsig] = false;
     guardarJunta(); render();
     toast('Mentor de ' + nMentorAsig + ': ' + valorMentor + '.');
+  }
+  else if(t.hasAttribute('data-j-wa')){
+    abrirWaSinTel(t.getAttribute('data-j-wa'));
   }
   else if(t.hasAttribute('data-j-detalle')){
     var n = t.getAttribute('data-j-detalle');
@@ -1419,6 +1479,10 @@ $('btnCancelAdm').addEventListener('click', function(){ $('formAdm').classList.a
 $('btnConfirmYes').addEventListener('click', function(){ var cb = confirmCb; closeConfirm(); if(cb) cb(); });
 $('btnConfirmNo').addEventListener('click', closeConfirm);
 $('confirmModal').addEventListener('click', function(e){ if(e.target === $('confirmModal')) closeConfirm(); });
+$('btnWaGuardar').addEventListener('click', guardarTelYAbrirWa);
+$('btnWaCancelar').addEventListener('click', cerrarWaModal);
+$('waModal').addEventListener('click', function(e){ if(e.target === $('waModal')) cerrarWaModal(); });
+$('waTelInput').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); guardarTelYAbrirWa(); } });
 
 /* Inicio */
 $('fecha').value = reunion.fecha || '';
