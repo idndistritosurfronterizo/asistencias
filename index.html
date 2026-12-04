@@ -522,6 +522,41 @@ function juntaComparable(j){
   // debe provocar subidas cruzadas entre aparatos abiertos a la vez.
   try{ return JSON.stringify({ anios: (j && j.anios) || [], datos: (j && j.datos) || {} }); }catch(e){ return ''; }
 }
+function claveNombre(s){ return norm(String(s || '').trim()); }
+function mapaTelefonos(lista){
+  var m = {};
+  (Array.isArray(lista) ? lista : []).forEach(function(p){
+    if(!p) return;
+    var tel = String(p.tel || '').trim();
+    if(tel) m[claveNombre(p.pastor)] = tel;
+  });
+  return m;
+}
+/* Los teléfonos se fusionan igual que la Junta, en vez de tomarse de la
+   lista que «gane» por marca de tiempo. La lista interna de la app (DATA0)
+   no trae teléfonos, así que si la lista local sin teléfonos reemplazaba a
+   la de la nube —o la de la nube se descartaba por «vieja»— los teléfonos
+   repuestos en la base de datos se borraban en la siguiente sincronización.
+   Regla: un teléfono que existe en cualquiera de los dos lados se conserva;
+   solo se rellena donde está vacío, nunca se pisa un número ya capturado. */
+function fusionarTelefonos(fuente){
+  var m = mapaTelefonos(fuente);
+  var cambio = false;
+  DATA.forEach(function(p){
+    if(!p) return;
+    if(String(p.tel || '').trim()) return;
+    var tel = m[claveNombre(p.pastor)];
+    if(tel){ p.tel = tel; cambio = true; }
+  });
+  return cambio;
+}
+function telefonosDifieren(a, b){
+  var ma = mapaTelefonos(a), mb = mapaTelefonos(b), claves = {}, k;
+  for(k in ma) claves[k] = 1;
+  for(k in mb) claves[k] = 1;
+  for(k in claves){ if((ma[k] || '') !== (mb[k] || '')) return true; }
+  return false;
+}
 function hayEdicionEnCurso(){
   if(Object.keys(mentorEditando).length > 0) return true;
   var ae = document.activeElement;
@@ -534,6 +569,7 @@ function aplicarEstadoRemoto(d){
   aplicandoRemoto = true;
   try{
     var juntaAntes = juntaComparable(junta);
+    var localesAntes = DATA;
     if(!esViejo){
       if(Array.isArray(d.pastores) && d.pastores.length) DATA = d.pastores;
       asist = new Set(Array.isArray(d.asist) ? d.asist : []);
@@ -551,6 +587,17 @@ function aplicarEstadoRemoto(d){
       if(!Array.isArray(junta.anios) || !junta.anios.length) junta.anios = [2026];
       if(!junta.anio) junta.anio = junta.anios[0];
     }
+    // Los teléfonos se fusionan SIEMPRE, venga vieja o nueva la marca de
+    // tiempo, y en los dos sentidos: los que la nube trae (repuestos desde
+    // la base de datos) rellenan la lista de este aparato, y los capturados
+    // aquí (ventana de WhatsApp, Administración) que la nube aún no trae se
+    // conservan aunque la lista local se haya reemplazado con la remota.
+    // Sin esto, la lista interna sin teléfonos terminaba subiéndose y
+    // borrando los de la nube en cada sincronización.
+    if(Array.isArray(d.pastores) && d.pastores.length){
+      fusionarTelefonos(localesAntes);
+      fusionarTelefonos(d.pastores);
+    }
     if(d.updatedAt && d.updatedAt > localTs){ localTs = d.updatedAt; try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){} }
     guardarLocalTodo();
     var f = $('fecha'), t = $('titulo'), a = $('actividad');
@@ -561,7 +608,11 @@ function aplicarEstadoRemoto(d){
     // Si la fusión dejó en este aparato datos de la Junta que la nube no
     // tenía, se sube el resultado combinado para que todos coincidan.
     var localAporto = juntaComparable(junta) !== juntaComparable(d.junta);
-    if(!esViejo && localAporto && juntaComparable(junta) !== juntaAntes) programarPush();
+    // También se sube el resultado combinado cuando la fusión de teléfonos
+    // dejó en este aparato un número que el documento de la nube no trae:
+    // así el teléfono capturado en un aparato llega a la nube y a los demás.
+    var telAporto = Array.isArray(d.pastores) && telefonosDifieren(DATA, d.pastores);
+    if(!esViejo && ((localAporto && juntaComparable(junta) !== juntaAntes) || telAporto)) programarPush();
   }catch(e){}
   aplicandoRemoto = false;
 }
