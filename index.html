@@ -417,6 +417,7 @@ var firebaseConfig = {
   measurementId: "G-E6L78BXYDS"
 };
 var db = null, estadoRef = null, aplicandoRemoto = false, pushTimer = null;
+var nubeLista = false, pushPendiente = false;
 var TS_KEY = 'asistencia-sync-ts';
 var localTs = 0;
 try{ localTs = parseInt(localStorage.getItem(TS_KEY) || '0', 10) || 0; }catch(e){ localTs = 0; }
@@ -443,13 +444,25 @@ function guardarLocalTodo(){
 }
 function pushNube(){
   if(!estadoRef || aplicandoRemoto) return;
-  localTs = Date.now();
-  try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){}
+  // Nunca se sube nada antes de recibir el primer estado de la nube en esta
+  // sesión: si este aparato trae datos viejos, subirlos de inmediato borraría
+  // lo que ya se guardó desde el otro aparato. Se espera a que llegue la nube
+  // y entonces se sube el resultado ya combinado.
+  if(!nubeLista){ pushPendiente = true; return; }
   var payload = estadoActual();
-  payload.updatedAt = localTs;
+  var miTs = Date.now(); if(miTs <= localTs) miTs = localTs + 1;
+  payload.updatedAt = miTs;
   try{
     var p = estadoRef.set(payload);
-    if(p && p.catch) p.catch(function(err){ /* sin conexión o sin permiso: queda en el navegador y se reintenta al volver la conexión */ });
+    if(p && p.then){
+      p.then(function(){
+        // La marca local solo avanza cuando la subida SÍ se confirmó. Antes
+        // avanzaba aunque la subida fallara (sin conexión), y con esa marca
+        // adelantada el aparato ignoraba para siempre los datos más nuevos
+        // del otro aparato: por eso el celular no veía el año 2027.
+        if(miTs > localTs){ localTs = miTs; try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){} }
+      }, function(err){ /* sin conexión o sin permiso: queda guardado en el navegador y se reintenta al volver la conexión o al siguiente cambio */ });
+    }
   }catch(e){}
 }
 function programarPush(){
@@ -457,28 +470,84 @@ function programarPush(){
   clearTimeout(pushTimer);
   pushTimer = setTimeout(pushNube, 700);
 }
+function pesoJuntaAnio(dj){
+  if(!dj || typeof dj !== 'object') return 0;
+  var n = 0;
+  if(dj.coords && typeof dj.coords === 'object') Object.keys(dj.coords).forEach(function(c){ n += 10 + (Array.isArray(dj.coords[c]) ? dj.coords[c].length : 0); });
+  if(dj.mentor && typeof dj.mentor === 'object') n += Object.keys(dj.mentor).length;
+  if(dj.ment && typeof dj.ment === 'object') n += Object.keys(dj.ment).length;
+  if(dj.entrevistas && typeof dj.entrevistas === 'object') n += Object.keys(dj.entrevistas).length;
+  if(dj.examen && typeof dj.examen === 'object') n += Object.keys(dj.examen).length;
+  if(dj.examenFecha) n += 1;
+  if(Array.isArray(dj.mentLimite)) dj.mentLimite.forEach(function(f){ if(f) n += 1; });
+  return n;
+}
+/* La Junta de Credenciales se FUSIONA por año en vez de reemplazarse: se
+   unen los años de ambos aparatos y, de cada año, se conserva la versión que
+   trae datos (coordinadores, mentores, fechas). Así un aparato desactualizado
+   nunca borra las asignaciones que ya se hicieron en el otro. */
+function fusionarJunta(local, remoto){
+  if(!remoto || typeof remoto !== 'object' || !Array.isArray(remoto.anios) || !remoto.anios.length) return local;
+  if(!local || typeof local !== 'object' || !Array.isArray(local.anios) || !local.anios.length) return remoto;
+  var anios = [];
+  local.anios.concat(remoto.anios).forEach(function(y){ y = +y; if(y && anios.indexOf(y) < 0) anios.push(y); });
+  anios.sort(function(a,b){ return a-b; });
+  var ld = (local.datos && typeof local.datos === 'object') ? local.datos : {};
+  var rd = (remoto.datos && typeof remoto.datos === 'object') ? remoto.datos : {};
+  var datos = {};
+  anios.forEach(function(y){
+    var k = String(y), a = ld[k], b = rd[k];
+    var elegido = (pesoJuntaAnio(b) >= pesoJuntaAnio(a)) ? (b || a) : a;
+    if(elegido) datos[k] = elegido;
+  });
+  var anioSel = (anios.indexOf(+local.anio) >= 0) ? local.anio : anios[0];
+  return { anios: anios, anio: anioSel, datos: datos };
+}
+function juntaComparable(j){
+  // Solo años y datos: el año seleccionado es vista de cada aparato y no
+  // debe provocar subidas cruzadas entre aparatos abiertos a la vez.
+  try{ return JSON.stringify({ anios: (j && j.anios) || [], datos: (j && j.datos) || {} }); }catch(e){ return ''; }
+}
+function hayEdicionEnCurso(){
+  if(Object.keys(mentorEditando).length > 0) return true;
+  var ae = document.activeElement;
+  if(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT') && ae.closest && ae.closest('#pagJunta, #pagAdm')) return true;
+  return false;
+}
 function aplicarEstadoRemoto(d){
   if(!d) return;
+  var esViejo = !!(d.updatedAt && d.updatedAt <= localTs);
   aplicandoRemoto = true;
   try{
-    if(Array.isArray(d.pastores) && d.pastores.length) DATA = d.pastores;
-    asist = new Set(Array.isArray(d.asist) ? d.asist : []);
-    visitas = Array.isArray(d.visitas) ? d.visitas : [];
-    conf = (d.conf && typeof d.conf === 'object') ? d.conf : {};
-    hist = Array.isArray(d.hist) ? d.hist : [];
-    reunion = (d.reunion && typeof d.reunion === 'object') ? d.reunion : {fecha:'', titulo:'', actividad:'Reunión Pastoral'};
-    if(d.junta && typeof d.junta === 'object' && Array.isArray(d.junta.anios) && d.junta.anios.length){
-      junta = d.junta;
+    var juntaAntes = juntaComparable(junta);
+    if(!esViejo){
+      if(Array.isArray(d.pastores) && d.pastores.length) DATA = d.pastores;
+      asist = new Set(Array.isArray(d.asist) ? d.asist : []);
+      visitas = Array.isArray(d.visitas) ? d.visitas : [];
+      conf = (d.conf && typeof d.conf === 'object') ? d.conf : {};
+      hist = Array.isArray(d.hist) ? d.hist : [];
+      reunion = (d.reunion && typeof d.reunion === 'object') ? d.reunion : {fecha:'', titulo:'', actividad:'Reunión Pastoral'};
+    }
+    // La Junta se fusiona SIEMPRE, aunque la marca de tiempo venga vieja o
+    // adelantada: así se recuperan los años y asignaciones que este aparato
+    // no tenía (el caso del celular que solo mostraba 2026).
+    if(d.junta && typeof d.junta === 'object'){
+      junta = fusionarJunta(junta, d.junta);
       if(!junta.datos || typeof junta.datos !== 'object') junta.datos = {};
+      if(!Array.isArray(junta.anios) || !junta.anios.length) junta.anios = [2026];
       if(!junta.anio) junta.anio = junta.anios[0];
     }
-    if(d.updatedAt){ localTs = d.updatedAt; try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){} }
+    if(d.updatedAt && d.updatedAt > localTs){ localTs = d.updatedAt; try{ localStorage.setItem(TS_KEY, String(localTs)); }catch(e){} }
     guardarLocalTodo();
     var f = $('fecha'), t = $('titulo'), a = $('actividad');
     if(f) f.value = reunion.fecha || '';
     if(t) t.value = reunion.titulo || '';
     if(a) a.value = reunion.actividad || 'Reunión Pastoral';
-    render();
+    if(!hayEdicionEnCurso()) render();
+    // Si la fusión dejó en este aparato datos de la Junta que la nube no
+    // tenía, se sube el resultado combinado para que todos coincidan.
+    var localAporto = juntaComparable(junta) !== juntaComparable(d.junta);
+    if(!esViejo && localAporto && juntaComparable(junta) !== juntaAntes) programarPush();
   }catch(e){}
   aplicandoRemoto = false;
 }
@@ -490,11 +559,23 @@ function iniciarNube(){
     try{ db.enablePersistence({ synchronizeTabs: true }).catch(function(){}); }catch(e){}
     estadoRef = db.collection('asistencia-distrito').doc('estado');
     estadoRef.onSnapshot(function(snap){
-      if(!snap.exists){ programarPush(); return; }
+      var primera = !nubeLista;
+      nubeLista = true;
+      if(!snap.exists){
+        // La nube aún no tiene estado: se sube el de este aparato.
+        if(pushPendiente){ pushPendiente = false; pushNube(); }
+        else programarPush();
+        return;
+      }
       var d = snap.data();
       if(!d) return;
-      if(d.updatedAt && d.updatedAt <= localTs) return;
+      // Ya no se descarta ningún estado por su marca de tiempo: las marcas de
+      // aparatos distintos no son comparables (relojes distintos, subidas que
+      // fallaron) y descartar aquí era lo que dejaba al celular sin el 2027.
       aplicarEstadoRemoto(d);
+      // Si este aparato intentó guardar antes de que llegara la nube, ahora
+      // sí se sube, ya combinado con lo que traía la nube.
+      if(primera && pushPendiente){ pushPendiente = false; programarPush(); }
     }, function(err){ /* error de escucha (sin conexión o reglas): la app sigue con la copia local */ });
   }catch(e){ db = null; estadoRef = null; }
 }
