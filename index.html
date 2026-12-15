@@ -149,6 +149,20 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
 .pill.ok{background:var(--green-bg);color:var(--teal-dark);border:1px solid var(--green-line)}
 @media (prefers-color-scheme: dark){.pill.ok{color:var(--teal)}}
 .pill.no{background:var(--amber-bg);color:var(--ink);border:1px solid var(--amber-line)}
+
+/* Historial: tarjeta legible en celular, botones abajo sin tapar texto */
+.hist-card{background:var(--blue-bg);border:1.5px solid var(--blue-line);border-radius:12px;padding:12px 14px;margin:8px 0}
+.hist-card b{display:block;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.hist-card small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px;line-height:1.45;overflow-wrap:anywhere}
+.hist-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hist-acts button{flex:1 1 0;min-height:44px}
+/* Credenciales: nombre completo a todo el ancho, botones al final de cada ministro */
+.lic-top{display:block}
+.lic-id{display:block;min-width:0}
+.lic-name{display:block;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.lic-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.lic-actions button,.lic-actions a{flex:1 1 auto;min-height:44px}
+.item>div:first-child{min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -182,7 +196,8 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
     <label for="titulo">Título de la reunión</label>
     <input type="text" id="titulo" placeholder="Ej. Reunión Pastoral">
     <div class="row" style="margin-top:14px">
-      <button class="btn ghost" id="btnNueva" type="button">Nueva reunión (limpiar listas)</button>
+      <button class="btn primary" id="btnGuardarAct" type="button">Guardar</button>
+      <button class="btn ghost" id="btnNueva" type="button">Nueva actividad</button>
     </div>
   </div>
 
@@ -252,7 +267,7 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
     <h2>Historial de reuniones</h2>
     <p class="note">Guarda cada reunión con su fecha y su título. Después puedes volver a verla, generar su Excel o borrarla, aunque ya hayas registrado muchas más.</p>
     <div class="row">
-      <button class="btn primary" id="btnGuardarHist" type="button">Guardar reunión actual en historial</button>
+      <button class="btn primary" id="btnGuardarHist" type="button">Guardar</button>
     </div>
     <div id="hist" style="margin-top:6px"></div>
   </section>
@@ -575,7 +590,7 @@ function aplicarEstadoRemoto(d){
       asist = new Set(Array.isArray(d.asist) ? d.asist : []);
       visitas = Array.isArray(d.visitas) ? d.visitas : [];
       conf = (d.conf && typeof d.conf === 'object') ? d.conf : {};
-      hist = Array.isArray(d.hist) ? d.hist : [];
+      hist = dedupeHist(Array.isArray(d.hist) ? d.hist : []);
       reunion = (d.reunion && typeof d.reunion === 'object') ? d.reunion : {fecha:'', titulo:'', actividad:'Reunión Pastoral'};
     }
     // La Junta se fusiona SIEMPRE, aunque la marca de tiempo venga vieja o
@@ -647,10 +662,18 @@ function iniciarNube(){
 window.addEventListener('online', function(){ pushNube(); });
 
 function guardarPastores(){ lsSet(LS.pastores, DATA); programarPush(); }
-function guardar(){ lsSet(LS.asist, Array.from(asist)); lsSet(LS.visitas, visitas); lsSet(LS.conf, conf); programarPush(); }
+function guardar(){ lsSet(LS.asist, Array.from(asist)); lsSet(LS.visitas, visitas); lsSet(LS.conf, conf); sincronizarHistorialActual(); programarPush(); }
 function guardarHist(){ lsSet(LS.hist, hist); programarPush(); }
 function guardarJunta(){ lsSet(LS.junta, junta); programarPush(); }
-function guardarReunion(){ reunion = { fecha:$('fecha').value, titulo:$('titulo').value, actividad:$('actividad').value }; lsSet(LS.reunion, reunion); programarPush(); }
+function guardarReunion(){
+  var prev = reunion || {};
+  reunion = { fecha:$('fecha').value, titulo:$('titulo').value, actividad:$('actividad').value };
+  if(prev.id) reunion.id = prev.id;
+  if(prev.sinAdoptar) reunion.sinAdoptar = true;
+  lsSet(LS.reunion, reunion);
+  sincronizarHistorialActual();
+  programarPush();
+}
 
 var seccionPrincipal = 'actividades';
 var subPagina = 'conf';
@@ -764,9 +787,16 @@ function render(){
 
 function renderHist(){
   var box = $('hist'); if(!box) return;
-  if(!hist.length){ box.innerHTML = '<p class="empty">Todavía no hay reuniones guardadas.</p>'; return; }
+  if(!hist.length){ box.innerHTML = '<p class="empty">Todavía no hay actividades guardadas.</p>'; return; }
   box.innerHTML = hist.map(function(h){
-    return '<div class="item conf"><div><b>'+esc(h.titulo||'Reunión del Distrito')+'</b><small>'+esc(h.fecha||'Sin fecha')+(h.actividad?' · '+esc(h.actividad):'')+'</small><small>Asistieron: '+(h.asist?h.asist.length:0)+' · Confirmados: '+(h.pastores||0)+' pastores, '+(h.esposas||0)+' esposa(o), '+(h.hijos||0)+' hijos · Visitas: '+(h.visitas?h.visitas.length:0)+'</small></div><div class="acts"><button type="button" class="small-btn teal" data-ver-hist="'+h.id+'">Ver</button><button type="button" class="small-btn teal" data-excel-hist="'+h.id+'">Excel</button><button type="button" class="small-btn" data-borrar-hist="'+h.id+'">Borrar</button></div></div>';
+    return '<div class="hist-card"><b>'+esc(h.titulo||'Reunión del Distrito')+'</b>'
+      +'<small>'+esc(h.fecha||'Sin fecha')+(h.actividad?' · '+esc(h.actividad):'')+'</small>'
+      +'<small>Asistieron: '+(h.asist?h.asist.length:0)+'</small>'
+      +'<small>Confirmados: '+(h.pastores||0)+' pastores, '+(h.esposas||0)+' esposa(o), '+(h.hijos||0)+' hijos</small>'
+      +'<small>Visitas: '+(h.visitas?h.visitas.length:0)+'</small>'
+      +'<div class="hist-acts"><button type="button" class="small-btn teal" data-ver-hist="'+h.id+'">Ver</button>'
+      +'<button type="button" class="small-btn teal" data-excel-hist="'+h.id+'">Excel</button>'
+      +'<button type="button" class="small-btn" data-borrar-hist="'+h.id+'">Borrar</button></div></div>';
   }).join('');
 }
 
@@ -946,11 +976,8 @@ function filaLicHTML(nombre, coord){
   var row = '<div class="lic-card">';
   row += '<div class="lic-top"><div class="lic-id"><span class="lic-name">'+esc(nombreCorto(nombre))+'</span>';
   row += '<span class="lic-sub">'+esc(info?info.iglesia:'')+(info&&info.zona?' · Zona '+esc(info.zona):'')+'</span></div>';
-  row += '<div class="lic-side">' + waBtnHTML(nombre);
-  if(coord) row += '<button type="button" class="small-btn" data-j-quitar-lic="'+esc(coord)+'|'+esc(nombre)+'">Quitar del grupo</button>';
-  row += '</div></div>';
+  row += '</div>';
   row += '<div class="mentor-line">Mentor: <b>'+(mentor?esc(nombreCorto(mentor)):'Sin mentor asignado')+'</b>';
-  if(mentor && !editandoMentor) row += ' <button type="button" class="small-btn teal" data-j-mentor-edit="'+esc(nombre)+'">Cambiar</button>';
   row += '</div>';
   if(editandoMentor) row += '<label style="margin-top:6px">Asignar mentor (presbítero)</label><div class="row" style="margin:0"><select data-j-mentor="'+esc(nombre)+'" style="flex:2;min-width:0" aria-label="Seleccionar presbítero como mentor de '+esc(nombre)+'">'+opts+'</select><button type="button" class="btn primary" data-j-mentor-asignar="'+esc(nombre)+'" style="flex:0 0 auto">Asignar</button></div>';
   row += '<div class="ment-row">'
@@ -966,7 +993,10 @@ function filaLicHTML(nombre, coord){
     }).join(' · ') + '</div>';
   }
   if(juntaAbiertos[nombre]) row += detalleLicHTML(nombre);
-  row += '</div>';
+  row += '<div class="lic-actions">' + waBtnHTML(nombre);
+  if(mentor && !editandoMentor) row += '<button type="button" class="small-btn teal" data-j-mentor-edit="'+esc(nombre)+'">Cambiar mentor</button>';
+  if(coord) row += '<button type="button" class="small-btn" data-j-quitar-lic="'+esc(coord)+'|'+esc(nombre)+'">Quitar del grupo</button>';
+  row += '</div></div>';
   return row;
 }
 function filaBusquedaHTML(nombre){
@@ -986,11 +1016,9 @@ function filaBusquedaHTML(nombre){
   var row = '<div class="lic-card">';
   row += '<div class="lic-top"><div class="lic-id"><span class="lic-name">'+esc(nombreCorto(nombre))+'</span>';
   row += '<span class="lic-sub">'+esc(info?info.iglesia:'')+(info&&info.zona?' · Zona '+esc(info.zona):'')+'</span></div>';
-  row += '<div class="lic-side">' + waBtnHTML(nombre);
-  row += '</div></div>';
+  row += '</div>';
   row += '<div class="mentor-line">Coordinador: <b>'+(coord?esc(nombreCorto(coord)):'Sin coordinador asignado')+'</b></div>';
   row += '<div class="mentor-line">Mentor: <b>'+(mentor?esc(nombreCorto(mentor)):'Sin mentor asignado')+'</b>';
-  if(mentor && !editandoMentor) row += ' <button type="button" class="small-btn teal" data-j-mentor-edit="'+esc(nombre)+'">Cambiar</button>';
   row += '</div>';
   if(editandoMentor) row += '<label style="margin-top:6px">Asignar mentor (presbítero)</label><div class="row" style="margin:0"><select data-j-mentor="'+esc(nombre)+'" style="flex:2;min-width:0" aria-label="Seleccionar presbítero como mentor de '+esc(nombre)+'">'+opts+'</select><button type="button" class="btn primary" data-j-mentor-asignar="'+esc(nombre)+'" style="flex:0 0 auto">Asignar</button></div>';
   row += '<div class="ment-row">'
@@ -1006,7 +1034,9 @@ function filaBusquedaHTML(nombre){
   }
   row += '<div class="ment-fechas">Examen: <b>'+(d.examenFecha ? esc(fmtFecha(d.examenFecha)) : 'sin fecha asignada')+'</b> · Calificación: <b>'+(ex.cal ? esc(ex.cal) : 'sin calificación')+'</b></div>';
   row += detalleLicHTML(nombre);
-  row += '</div>';
+  row += '<div class="lic-actions">' + waBtnHTML(nombre);
+  if(mentor && !editandoMentor) row += '<button type="button" class="small-btn teal" data-j-mentor-edit="'+esc(nombre)+'">Cambiar mentor</button>';
+  row += '</div></div>';
   return row;
 }
 function renderJunta(){
@@ -1167,16 +1197,64 @@ function exportarHistorial(id){
 }
 
 /* ---------- Historial ---------- */
-function guardarHistorial(){
-  if(!asist.size && !Object.keys(conf).length && !visitas.length){ toast('No hay nada que guardar todavía.'); return; }
-  guardarReunion();
+
+/* ---------- Historial sin duplicados ----------
+   Cada actividad guardada tiene un id. Guardar otra vez ACTUALIZA esa misma
+   entrada del historial, nunca crea otra. Si la actividad ya estaba en el
+   historial (de antes de este arreglo) se adopta esa entrada. */
+function entradaHistorialActual(){
   var confList = DATA.filter(function(d){ return conf[d.pastor]; });
   var r = resumenFilas(confList, conf);
-  hist.unshift({ id: Date.now(), fecha: $('fecha').value||'', titulo: $('titulo').value||'Reunión del Distrito', actividad: $('actividad').value||'',
-    asist: Array.from(asist), visitas: visitas.slice(), conf: JSON.parse(JSON.stringify(conf)), pastores: confList.length, esposas: r.nEsp, hijos: r.nHij });
+  return { fecha: $('fecha').value||'', titulo: $('titulo').value||'Reunión del Distrito', actividad: $('actividad').value||'',
+    asist: Array.from(asist), visitas: JSON.parse(JSON.stringify(visitas)), conf: JSON.parse(JSON.stringify(conf)),
+    pastores: confList.length, esposas: r.nEsp, hijos: r.nHij };
+}
+function indiceHistorialActual(){
+  if(reunion && reunion.id){
+    var i = hist.findIndex(function(x){ return x.id===reunion.id; });
+    if(i>=0) return i;
+  }
+  if(reunion && reunion.sinAdoptar) return -1;
+  var f=$('fecha').value||'', t=$('titulo').value||'Reunión del Distrito', a=$('actividad').value||'';
+  return hist.findIndex(function(x){ return (x.fecha||'')===f && (x.titulo||'')===t && (x.actividad||'')===a; });
+}
+function sincronizarHistorialActual(){
+  if(!reunion || !reunion.id) return;
+  var i = hist.findIndex(function(x){ return x.id===reunion.id; });
+  if(i<0) return;
+  var e = entradaHistorialActual(); e.id = reunion.id;
+  hist[i] = e;
+  lsSet(LS.hist, hist);
+}
+function dedupeHist(lista){
+  var vistos = {}, out = [];
+  (lista||[]).forEach(function(h){
+    var firma = [h.fecha||'',h.titulo||'',h.actividad||'',(h.asist||[]).slice().sort().join('|'),
+      JSON.stringify(h.conf||{}),JSON.stringify(h.visitas||[])].join('::');
+    if(vistos[firma]) return;
+    vistos[firma]=true; out.push(h);
+  });
+  return out;
+}
+function guardarHistorial(){
+  if(!asist.size && !Object.keys(conf).length && !visitas.length){ toast('No hay nada que guardar todavía.'); return false; }
+  var e = entradaHistorialActual();
+  var i = indiceHistorialActual();
+  if(i>=0){
+    e.id = hist[i].id;
+    hist[i] = e;
+  } else {
+    e.id = Date.now();
+    hist.unshift(e);
+  }
+  reunion.id = e.id;
+  delete reunion.sinAdoptar;
+  reunion.fecha = e.fecha; reunion.titulo = $('titulo').value; reunion.actividad = e.actividad;
+  lsSet(LS.reunion, reunion);
   guardarHist();
   render();
-  toast('Reunión guardada en el historial.');
+  toast('Actividad guardada en el historial.');
+  return true;
 }
 function cargarHistorial(id){
   var h = hist.find(function(x){ return x.id===id; }); if(!h) return;
@@ -1187,6 +1265,7 @@ function cargarHistorial(id){
     $('fecha').value = h.fecha||'';
     $('titulo').value = h.titulo||'';
     $('actividad').value = h.actividad||'';
+    reunion = { fecha:h.fecha||'', titulo:h.titulo||'', actividad:h.actividad||'', id:h.id };
     guardar(); guardarReunion();
     pagina('conf');
     toast('Reunión cargada.');
@@ -1196,6 +1275,7 @@ function borrarHistorial(id){
   var h = hist.find(function(x){ return x.id===id; }); if(!h) return;
   askConfirm('Borrar reunión', '¿Borrar «' + (h.titulo||'') + '» del historial? No se puede deshacer.', function(){
     hist = hist.filter(function(x){ return x.id!==id; });
+    if(reunion && reunion.id===id){ delete reunion.id; reunion.sinAdoptar = true; lsSet(LS.reunion, reunion); }
     guardarHist();
     render();
     toast('Reunión borrada del historial.');
@@ -1497,11 +1577,20 @@ $('fecha').addEventListener('change', guardarReunion);
 $('titulo').addEventListener('input', guardarReunion);
 $('actividad').addEventListener('input', guardarReunion);
 $('btnNueva').addEventListener('click', function(){
-  askConfirm('Nueva reunión', 'Se limpian confirmados, asistidos y visitas de la reunión actual. Lo guardado en el historial no se borra.', function(){
+  var hayDatos = asist.size || Object.keys(conf).length || visitas.length;
+  askConfirm('Nueva actividad', hayDatos
+    ? 'La actividad actual se guarda en el historial y se presenta una nueva, totalmente limpia. Credenciales no se toca.'
+    : 'Se presenta una actividad nueva, totalmente limpia. Credenciales no se toca.', function(){
+    if(hayDatos) guardarHistorial();
     asist = new Set(); visitas = []; conf = {};
-    $('titulo').value=''; $('fecha').value='';
+    var hoy = new Date();
+    var iso = hoy.getFullYear()+'-'+String(hoy.getMonth()+1).padStart(2,'0')+'-'+String(hoy.getDate()).padStart(2,'0');
+    $('titulo').value=''; $('fecha').value=iso; $('actividad').value='Reunión Pastoral';
+    reunion = { fecha:iso, titulo:'', actividad:'Reunión Pastoral', sinAdoptar:true };
+    lsSet(LS.reunion, reunion);
     guardar(); guardarReunion(); render();
-    toast('Listas limpias. Lista la nueva reunión.');
+    pagina('conf');
+    toast('Nueva actividad lista.');
   });
 });
 $('mEsposaBtn').addEventListener('click', function(){ esposaSel = !esposaSel; pintarModal(); });
@@ -1524,6 +1613,7 @@ $('btnVisita').addEventListener('click', function(){
 $('btnExcelConf').addEventListener('click', exportarConfirmados);
 $('btnExcelAsis').addEventListener('click', exportarAsistidos);
 $('btnGuardarHist').addEventListener('click', guardarHistorial);
+$('btnGuardarAct').addEventListener('click', guardarHistorial);
 $('btnAlta').addEventListener('click', mostrarFormAlta);
 $('btnGuardarAdm').addEventListener('click', guardarAdm);
 $('btnCancelAdm').addEventListener('click', function(){ $('formAdm').classList.add('hidden'); });
