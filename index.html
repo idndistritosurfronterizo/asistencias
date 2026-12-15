@@ -219,7 +219,7 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
     <h3>Confirmados</h3>
     <div id="conf"></div>
     <div class="row" style="margin-top:14px">
-      <button class="btn primary" id="btnExcelConf" type="button">Generar Excel de confirmados</button>
+      <button class="btn primary" id="btnExcelConf" type="button">Generar Excel: asistieron y confirmaron</button>
     </div>
   </section>
 
@@ -258,7 +258,7 @@ button.name .sub{display:block;font-size:13px;color:var(--muted);margin-top:3px;
     <div id="visitas" style="margin-top:8px"></div>
     <hr class="divider">
     <div class="row">
-      <button class="btn primary" id="btnExcelAsis" type="button">Generar Excel de asistidos y faltantes</button>
+      <button class="btn primary" id="btnExcelAsis" type="button">Generar Excel: asistieron y confirmaron</button>
     </div>
   </section>
 
@@ -1139,12 +1139,43 @@ function agregarAnio(inputId){
   toast('Año '+v+' agregado.');
 }
 
-/* ---------- Excel ---------- */
-function descargarExcel(nombre, filas){
-  var html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1">' +
-    filas.map(function(f){ return '<tr>' + f.map(function(c){ return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') +
-    '</table></body></html>';
-  var blob = new Blob([html], {type:'application/vnd.ms-excel'});
+/* ---------- Excel: dos hojas separadas ----------
+   Hoja 1 "Asistieron": pastor, iglesia y zona (sin esposa ni hijos),
+   con resumen por presbíteros, licenciados, laicos y faltantes.
+   Hoja 2 "Confirmaron": pastor, iglesia, zona, esposa(o) e hijos. */
+function celdaExcel(c){
+  if(typeof c === 'number' && isFinite(c)) return '<Cell><Data ss:Type="Number">' + c + '</Data></Cell>';
+  return '<Cell><Data ss:Type="String">' + esc(c) + '</Data></Cell>';
+}
+function descargarExcelHojas(nombre, hojas){
+  var encabezados = ['Pastor','Resumen','Los que faltaron','Visitas'];
+  var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n' +
+    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
+    'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">' +
+    '<Styles>' +
+    '<Style ss:ID="titulo"><Font ss:Bold="1" ss:Size="14"/></Style>' +
+    '<Style ss:ID="encabezado"><Font ss:Bold="1" ss:Color="#FFFFFF"/>' +
+    '<Interior ss:Color="#0F766E" ss:Pattern="Solid"/></Style>' +
+    '<Style ss:ID="resumen"><Font ss:Bold="1"/></Style>' +
+    '</Styles>';
+  hojas.forEach(function(hoja){
+    var nombreHoja = String(hoja.nombre || 'Hoja').replace(/[\[\]:*?\/\\]/g,' ').slice(0,31);
+    xml += '<Worksheet ss:Name="' + esc(nombreHoja) + '"><Table>';
+    (hoja.anchos || []).forEach(function(w){ xml += '<Column ss:Width="' + w + '"/>'; });
+    hoja.filas.forEach(function(fila, i){
+      if(!fila || !fila.length){ xml += '<Row/>'; return; }
+      var estilo = '';
+      if(i === 0) estilo = ' ss:StyleID="titulo"';
+      else if(encabezados.indexOf(fila[0]) >= 0) estilo = ' ss:StyleID="encabezado"';
+      xml += '<Row' + estilo + '>' + fila.map(celdaExcel).join('') + '</Row>';
+    });
+    xml += '</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">' +
+      '<FreezePanes/><FrozenNoSplit/><SplitHorizontal>4</SplitHorizontal>' +
+      '<TopRowBottomPane>4</TopRowBottomPane><ActivePane>2</ActivePane>' +
+      '</WorksheetOptions></Worksheet>';
+  });
+  xml += '</Workbook>';
+  var blob = new Blob([xml], {type:'application/vnd.ms-excel'});
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = nombre;
@@ -1159,41 +1190,65 @@ function resumenFilas(list, confMap){
     nL: list.filter(function(d){ return d.cat==='Ministros Licenciados'; }).length,
     nLa: list.filter(function(d){ return d.cat==='Ministros Laicos'; }).length };
 }
-function exportarConfirmados(){
-  var act = $('actividad').value || 'Reunión Pastoral';
-  var f = $('fecha').value || '';
-  var list = DATA.filter(function(d){ return conf[d.pastor]; });
-  var filas = [['Actividad', act], ['Fecha', f], [], ['Pastor','Iglesia','Zona','Esposa(o)','Hijos','Total personas']];
-  list.forEach(function(d){ var c = conf[d.pastor]; filas.push([d.pastor, d.iglesia, d.zona||'', c.esposa?'Sí':'No', c.hijos||0, 1+(c.esposa?1:0)+(c.hijos||0)]); });
-  var r = resumenFilas(list, conf);
-  filas.push([], ['Resumen'], ['Pastores','Esposas(os)','Hijos','Total'], [list.length, r.nEsp, r.nHij, list.length + r.nEsp + r.nHij], [],
-    ['Presbíteros (Pbro)', r.nP], ['Ministros Licenciados (M. Lic)', r.nL], ['Ministros Laicos (M. L)', r.nLa]);
-  descargarExcel('Confirmados_' + act.replace(/\s+/g,'_') + '.xls', filas);
-  toast('Excel de confirmados descargado.');
-}
-function filasAsistencia(titulo, fecha, asistArr, confMap, visitasArr){
-  var set = new Set(asistArr);
-  var filas = [['Reunión', titulo], ['Fecha', fecha], [], ['Los que asistieron'], ['Licencia','Pastor','Iglesia','Zona','Esposa(o)','Hijos']];
+function hojasAsistencia(titulo, fecha, asistArr, confMap, visitasArr){
+  confMap = confMap || {};
+  var set = new Set(asistArr || []);
   var asisList = DATA.filter(function(d){ return set.has(d.pastor); });
-  asisList.forEach(function(d){ var c = confMap[d.pastor] || {esposa:false, hijos:0}; filas.push([d.short, d.pastor, d.iglesia, d.zona||'', c.esposa?'Sí':'No', c.hijos||0]); });
-  var r = resumenFilas(asisList, confMap);
-  filas.push([], ['Resumen'], ['Pastores','Esposas(os)','Hijos','Total'], [asisList.length, r.nEsp, r.nHij, asisList.length + r.nEsp + r.nHij], [],
-    ['Presbíteros (Pbro)', r.nP], ['Ministros Licenciados (M. Lic)', r.nL], ['Ministros Laicos (M. L)', r.nLa]);
-  filas.push([], ['Los que no asistieron'], ['Licencia','Pastor','Iglesia','Zona']);
-  DATA.filter(function(d){ return !set.has(d.pastor); }).forEach(function(d){ filas.push([d.short, d.pastor, d.iglesia, d.zona||'']); });
-  filas.push([], ['Visitas'], ['Nombre','Iglesia']);
-  (visitasArr||[]).forEach(function(v){ filas.push([v.nombre, v.iglesia||'']); });
-  return filas;
+  var faltList = DATA.filter(function(d){ return !set.has(d.pastor); });
+  var confList = DATA.filter(function(d){ return confMap[d.pastor]; });
+
+  /* Hoja 1: solo los que asistieron, sin esposa ni hijos */
+  var filasAsis = [[titulo], ['Fecha', fecha], [], ['Pastor','Iglesia','Zona']];
+  asisList.forEach(function(d){ filasAsis.push([d.pastor, d.iglesia, d.zona || '']); });
+  var rA = resumenFilas(asisList, confMap);
+  filasAsis.push([], ['Resumen'],
+    ['Total de pastores que asistieron', asisList.length],
+    ['Presbíteros', rA.nP],
+    ['Ministros Licenciados', rA.nL],
+    ['Ministros Laicos', rA.nLa],
+    ['Los que faltaron', faltList.length]);
+  filasAsis.push([], ['Los que faltaron'], ['Pastor','Iglesia','Zona']);
+  faltList.forEach(function(d){ filasAsis.push([d.pastor, d.iglesia, d.zona || '']); });
+  if(visitasArr && visitasArr.length){
+    filasAsis.push([], ['Visitas'], ['Nombre','Iglesia']);
+    visitasArr.forEach(function(v){ filasAsis.push([v.nombre, v.iglesia || '']); });
+  }
+
+  /* Hoja 2: solo los que confirmaron, con esposa(o) e hijos */
+  var filasConf = [[titulo], ['Fecha', fecha], [],
+    ['Pastor','Iglesia','Zona','¿Con esposa(o)?','Cuántos hijos']];
+  confList.forEach(function(d){
+    var c = confMap[d.pastor] || {};
+    filasConf.push([d.pastor, d.iglesia, d.zona || '', c.esposa ? 'Sí' : 'No', c.hijos || 0]);
+  });
+  var rC = resumenFilas(confList, confMap);
+  filasConf.push([], ['Resumen'],
+    ['Total de pastores que confirmaron', confList.length],
+    ['Esposas(os)', rC.nEsp],
+    ['Hijos', rC.nHij],
+    ['Total de personas', confList.length + rC.nEsp + rC.nHij]);
+
+  return [
+    { nombre:'Asistieron', filas:filasAsis, anchos:[260,220,70] },
+    { nombre:'Confirmaron', filas:filasConf, anchos:[260,220,70,120,110] }
+  ];
+}
+function exportarExcel(titulo, fecha, asistArr, confMap, visitasArr){
+  var nombre = 'Asistencia_' + String(titulo || 'Reunion').replace(/\s+/g,'_') + '.xls';
+  descargarExcelHojas(nombre, hojasAsistencia(titulo, fecha, asistArr, confMap, visitasArr));
+  toast('Excel descargado: hoja Asistieron y hoja Confirmaron.');
+}
+function exportarConfirmados(){
+  var tit = $('titulo').value || $('actividad').value || 'Reunión Pastoral';
+  exportarExcel(tit, $('fecha').value || '', Array.from(asist), conf, visitas);
 }
 function exportarAsistidos(){
   var tit = $('titulo').value || 'Reunión del Distrito';
-  descargarExcel('Asistencia_' + tit.replace(/\s+/g,'_') + '.xls', filasAsistencia(tit, $('fecha').value||'', Array.from(asist), conf, visitas));
-  toast('Excel de asistidos y faltantes descargado.');
+  exportarExcel(tit, $('fecha').value || '', Array.from(asist), conf, visitas);
 }
 function exportarHistorial(id){
   var h = hist.find(function(x){ return x.id===id; }); if(!h) return;
-  descargarExcel('Asistencia_' + (h.titulo||'Reunion').replace(/\s+/g,'_') + '.xls', filasAsistencia(h.titulo||'', h.fecha||'', h.asist||[], h.conf||{}, h.visitas||[]));
-  toast('Excel de la reunión descargado.');
+  exportarExcel(h.titulo || '', h.fecha || '', h.asist || [], h.conf || {}, h.visitas || []);
 }
 
 /* ---------- Historial ---------- */
