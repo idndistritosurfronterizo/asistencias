@@ -1140,15 +1140,15 @@ function agregarAnio(inputId){
 }
 
 /* ---------- Excel: dos hojas separadas ----------
-   Hoja 1 "Asistieron": pastor, categoría, iglesia y zona (sin esposa ni hijos),
+   Hoja 1 "Asistieron": licencia, pastor, iglesia y zona (sin esposa ni hijos),
    con resumen por presbíteros, licenciados, laicos y faltantes.
-   Hoja 2 "Confirmaron": pastor, categoría, iglesia, zona, esposa(o) e hijos. */
+   Hoja 2 "Confirmaron": licencia, pastor, iglesia, zona, esposa(o) e hijos. */
 function celdaExcel(c){
   if(typeof c === 'number' && isFinite(c)) return '<Cell><Data ss:Type="Number">' + c + '</Data></Cell>';
   return '<Cell><Data ss:Type="String">' + esc(c) + '</Data></Cell>';
 }
 function descargarExcelHojas(nombre, hojas){
-  var encabezados = ['Pastor','Resumen','Los que faltaron','Visitas'];
+  var encabezados = ['Licencia','Resumen','Los que faltaron','Visitas'];
   var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<?mso-application progid="Excel.Sheet"?>\n' +
     '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" ' +
     'xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet" ' +
@@ -1210,8 +1210,8 @@ function hojasAsistencia(titulo, fecha, asistArr, confMap, visitasArr){
   var confList = DATA.filter(function(d){ return confMap[d.pastor]; });
 
   /* Hoja 1: solo los que asistieron, sin esposa ni hijos */
-  var filasAsis = [[titulo], ['Fecha', fecha], [], ['Pastor','Categoría','Iglesia','Zona']];
-  asisList.forEach(function(d){ filasAsis.push([d.pastor, categoriaSingular(d.cat), d.iglesia, d.zona || '']); });
+  var filasAsis = [[titulo], ['Fecha', fecha], [], ['Licencia','Pastor','Iglesia','Zona']];
+  asisList.forEach(function(d){ filasAsis.push([categoriaSingular(d.cat), d.pastor, d.iglesia, d.zona || '']); });
   var rA = resumenFilas(asisList, confMap);
   filasAsis.push([], ['Resumen'],
     ['Total de pastores que asistieron', asisList.length],
@@ -1219,8 +1219,8 @@ function hojasAsistencia(titulo, fecha, asistArr, confMap, visitasArr){
     ['Ministros Licenciados', rA.nL],
     ['Ministros Laicos', rA.nLa],
     ['Los que faltaron', faltList.length]);
-  filasAsis.push([], ['Los que faltaron'], ['Pastor','Categoría','Iglesia','Zona']);
-  faltList.forEach(function(d){ filasAsis.push([d.pastor, categoriaSingular(d.cat), d.iglesia, d.zona || '']); });
+  filasAsis.push([], ['Los que faltaron'], ['Licencia','Pastor','Iglesia','Zona']);
+  faltList.forEach(function(d){ filasAsis.push([categoriaSingular(d.cat), d.pastor, d.iglesia, d.zona || '']); });
   if(visitasArr && visitasArr.length){
     filasAsis.push([], ['Visitas'], ['Nombre','Iglesia']);
     visitasArr.forEach(function(v){ filasAsis.push([v.nombre, v.iglesia || '']); });
@@ -1228,10 +1228,10 @@ function hojasAsistencia(titulo, fecha, asistArr, confMap, visitasArr){
 
   /* Hoja 2: solo los que confirmaron, con esposa(o) e hijos */
   var filasConf = [[titulo], ['Fecha', fecha], [],
-    ['Pastor','Categoría','Iglesia','Zona','¿Con esposa(o)?','Cuántos hijos']];
+    ['Licencia','Pastor','Iglesia','Zona','¿Con esposa(o)?','Cuántos hijos']];
   confList.forEach(function(d){
     var c = confMap[d.pastor] || {};
-    filasConf.push([d.pastor, categoriaSingular(d.cat), d.iglesia, d.zona || '', c.esposa ? 'Sí' : 'No', c.hijos || 0]);
+    filasConf.push([categoriaSingular(d.cat), d.pastor, d.iglesia, d.zona || '', c.esposa ? 'Sí' : 'No', c.hijos || 0]);
   });
   var rC = resumenFilas(confList, confMap);
   filasConf.push([], ['Resumen'],
@@ -1241,8 +1241,8 @@ function hojasAsistencia(titulo, fecha, asistArr, confMap, visitasArr){
     ['Total de personas', confList.length + rC.nEsp + rC.nHij]);
 
   return [
-    { nombre:'Asistieron', filas:filasAsis, anchos:[260,170,220,70], filtroFilas:asisList.length, filtroCols:4 },
-    { nombre:'Confirmaron', filas:filasConf, anchos:[260,170,220,70,120,110], filtroFilas:confList.length, filtroCols:6 }
+    { nombre:'Asistieron', filas:filasAsis, anchos:[170,260,220,70], filtroFilas:asisList.length, filtroCols:4 },
+    { nombre:'Confirmaron', filas:filasConf, anchos:[170,260,220,70,120,110], filtroFilas:confList.length, filtroCols:6 }
   ];
 }
 function exportarExcel(titulo, fecha, asistArr, confMap, visitasArr){
